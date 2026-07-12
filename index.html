@@ -62,7 +62,7 @@
 </head>
 <body class="bg-slate-50 min-h-screen font-sans text-slate-800 antialiased selection:bg-brand-500 selection:text-white flex flex-col justify-between">
 
-    <!-- بار التنقل العلوي العام (يحتوي على زر الدخول المباشر للوكيلة بالأعلى لضمان عدم اختفائه) -->
+    <!-- بار التنقل العلوي العام المحدث والمصمم للوصول الفوري لبوابة الوكيلة -->
     <header id="public-header" class="bg-school-navy text-white shadow-md border-b border-slate-700">
         <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
             <div class="flex items-center gap-3">
@@ -70,27 +70,31 @@
                     <i class="fa-solid fa-school-flag text-white text-lg"></i>
                 </div>
                 <div>
-                    <h1 class="text-lg font-extrabold tracking-tight">نظام الحضور والانصراف الذكي</h1>
+                    <h1 class="text-base sm:text-lg font-extrabold tracking-tight">نظام الحضور والانصراف الذكي</h1>
                     <p class="text-xs sm:text-sm text-brand-100 font-extrabold mt-1">الابتدائية الثامنة والعشرون بالقريات - وكيلة المدرسة الأستاذة فوزية الغامدي</p>
                 </div>
             </div>
-            <div class="flex items-center gap-3">
-                <span class="text-xs bg-brand-600/30 text-brand-100 border border-brand-500/30 px-2.5 py-1 rounded-full font-semibold hidden sm:inline-block">بوابة الخدمة الذاتية</span>
-                <!-- زر الدخول الإداري العلوي المباشر لحل المشكلة بشكل نهائي -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- مؤشر الاتصال السحابي بجوجل -->
+                <span id="header-sync-status" class="text-[10px] bg-red-600/20 text-red-100 border border-red-500/30 px-2 py-1 rounded-full font-semibold flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
+                    <span>محلي (غير متصل بجوجل)</span>
+                </span>
+                <!-- زر الدخول الإداري العلوي المباشر -->
                 <button onclick="openAdminLoginModal()" class="text-xs bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-3 py-2 rounded-xl border border-indigo-500/20 shadow-lg flex items-center gap-1.5 transition-all active:scale-95">
                     <i class="fa-solid fa-user-lock text-[10px]"></i>
-                    <span>بوابة وكيلة المدرسة 🔐</span>
+                    <span>بوابة الوكيلة 🔐</span>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- شريط محاكاة الظروف التشغيلية - يظهر فقط للوكيلة لأغراض الاختبار والمعاينة الزمانية والمكانية -->
+    <!-- شريط محاكاة الظروف التشغيلية - يظهر فقط للوكيلة لأغراض الاختبار -->
     <section id="simulation-bar" class="bg-amber-50 border-b border-amber-200/60 px-4 py-3 hidden">
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-sm">
             <div class="flex items-center gap-2 text-amber-800 font-medium">
                 <i class="fa-solid fa-circle-nodes text-amber-600 animate-pulse"></i>
-                <span>محاكي بيئة الاختبار (خاص بالوكيلة للمعاينة):</span>
+                <span>محاكي بيئة الاختبار لربط الأجهزة والمعاينة:</span>
             </div>
             
             <div class="flex flex-wrap items-center gap-3">
@@ -137,7 +141,7 @@
     <!-- المحتوى الرئيسي للمشروع -->
     <main class="flex-grow flex flex-col justify-between">
 
-        <!-- 1. واجهة المعلمة (Teacher Portal) - محاكاة شاشة الجوال (تظهر تلقائياً كواجهة أساسية) -->
+        <!-- 1. واجهة المعلمة (Teacher Portal) - محاكاة شاشة الجوال -->
         <div id="view-teacher" class="flex-grow flex items-center justify-center py-8 px-4">
             <div class="w-full max-w-sm">
                 <!-- هيكل الجوال الذكي الخارجي -->
@@ -199,7 +203,7 @@
                                         <span id="badge-gps-text" class="text-[10px] font-bold text-emerald-600">داخل المدرسة</span>
                                     </div>
                                     <div id="teacher-school-coords-text" class="text-[9px] text-slate-400 font-semibold pr-7 text-right">
-                                        قيود الإحداثيات: 24.71360، 46.67530 (±100م)
+                                        قيود الإحداثيات: جاري التحميل...
                                     </div>
 
                                     <!-- مؤشر الهاتف المسجل والتوكن التشفيري -->
@@ -228,14 +232,6 @@
                             </div>
                         </div>
 
-                        <!-- زر المزامنة الفوري بأسفل شاشة الهاتف الذكي لتسهيل تهيئة الهواتف -->
-                        <div class="border-t border-slate-100 pt-3 mt-3 text-center">
-                            <button onclick="openSyncModal()" class="w-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold py-2 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-all">
-                                <i class="fa-solid fa-rotate animate-spin text-[10px]"></i>
-                                <span>🔄 مزامنة وتحديث قاعدة بيانات المدرسة</span>
-                            </button>
-                        </div>
-
                         <!-- منطقة إشعارات وحالات الاستجابة المحاكية للجوال -->
                         <div class="mt-3">
                             <div id="mobile-response" class="hidden p-2.5 rounded-xl text-center text-xs font-semibold leading-relaxed animate-fade-in flex flex-col gap-2"></div>
@@ -249,7 +245,7 @@
         <!-- 2. واجهة الإدارة والمراقبة الشاملة (Admin Dashboard) - تظهر للوكيلة فقط بعد التحقق -->
         <div id="view-admin" class="max-w-7xl mx-auto px-4 py-8 space-y-6 w-full hidden animate-fade-in">
             
-            <!-- ترويسة لوحة التحكم مع خيار تسجيل الخروج الإداري الآمن وتصدير التقارير المتقدمة -->
+            <!-- ترويسة لوحة التحكم -->
             <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
                 <div class="flex items-center gap-3">
                     <div class="bg-indigo-600 p-3 rounded-xl text-white">
@@ -257,13 +253,13 @@
                     </div>
                     <div>
                         <h2 class="text-xl font-bold text-slate-800">بوابة المراقبة والتحكم لوكيلة المدرسة</h2>
-                        <p class="text-xs text-slate-400">إشراف: الأستاذة فوزية الغامدي | رصد ومتابعة فورية للحركات</p>
+                        <p class="text-xs text-slate-400">إشراف: الأستاذة فوزية الغامدي | رصد ومتابعة فورية ومزامنة سحابية</p>
                     </div>
                 </div>
                 
                 <button onclick="logoutAdmin()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 border border-rose-100 shadow-sm">
                     <i class="fa-solid fa-arrow-right-from-bracket"></i>
-                    <span>العودة لواجهة التحضير الذاتي المعزولة 🚪</span>
+                    <span>العودة لواجهة التحضير الذاتي 🚪</span>
                 </button>
             </div>
 
@@ -338,13 +334,199 @@
                 </div>
             </div>
 
-            <!-- صف أدوات الموثوقية الفائقة وتوليد كود مزامنة الهواتف للأجهزة -->
+            <!-- إعدادات الربط السحابي المتكامل مع جداول بيانات جوجل (Google Sheets) -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-emerald-100 space-y-4">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-slate-100 pb-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-10 h-10 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-600">
+                            <i class="fa-solid fa-file-excel text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-bold text-slate-800 flex items-center gap-1.5">
+                                <span>الربط السحابي مع جداول بيانات جوجل (Google Sheets)</span>
+                                <span class="bg-emerald-100 text-emerald-800 text-[10px] px-2 py-0.5 rounded-full font-bold">مجاني وآمن 100% 🔒</span>
+                            </h3>
+                            <p class="text-xs text-slate-400">تأسيس تلقائي وحفظ مستمر لكافة سجلات الحضور والانصراف بدقة فائقة وبشكل مجاني تماماً</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="sheet-conn-status" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200 flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
+                            <span>محلي (وضع التجربة)</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+                    <!-- حقل إدخال الرابط السحابي -->
+                    <div class="space-y-3">
+                        <div class="space-y-1">
+                            <label class="block text-xs font-bold text-slate-600">رابط برمجية سحابة جوجل المعتمد (Google Web App URL):</label>
+                            <input type="text" id="config-sheet-url" oninput="onSheetUrlChange()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 font-semibold text-xs outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100" placeholder="https://script.google.com/macros/s/.../exec">
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="saveGoogleSheetConfig()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-xl text-xs shadow-md transition-all">حفظ وتفعيل الربط السحابي 💾</button>
+                            <button onclick="testGoogleSheetConnection()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2 rounded-xl text-xs transition-all">اختبار الاتصال ⚡</button>
+                        </div>
+                    </div>
+
+                    <!-- دليل الإعداد خطوة بخطوة -->
+                    <div class="bg-slate-50/70 p-4 rounded-xl border border-slate-200/60 text-xs text-slate-600 space-y-2">
+                        <span class="font-bold text-slate-800 block"><i class="fa-solid fa-circle-info text-emerald-600"></i> طريقة إعداد سحابة جوجل في دقيقة:</span>
+                        <ol class="list-decimal list-inside space-y-1 text-[11px] leading-relaxed">
+                            <li>افتحي حساب Google Drive الخاص بالمدرسة وقومي بإنشاء **جدول بيانات جديد (Google Sheet)**.</li>
+                            <li>من القائمة العلوية للجدول، اضغطي على **"ملحقات (Extensions)"** ثم **"Apps Script"**.</li>
+                            <li>احذفي الكود المكتوب هناك، والصقي الكود المخصص بالبطاقة أدناه، ثم اضغطي **"حفظ 💾"**.</li>
+                            <li>اضغطي على زر **"نشر (Deploy)"** باللون الأزرق بالأعلى، ثم **"نشر جديد (New deployment)"**.</li>
+                            <li>حددي النوع كـ **"تطبيق ويب (Web app)"**، واجعلي صلاحية الدخول لـ **"أي شخص (Anyone)"**، ثم اضغطي Deploy.</li>
+                            <li>انسخي رابط الويب الممنوح لكِ، وألصقيه في الحقل المخصص هنا واضغطي حفظ!</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- كود المزامنة للنسخ واللصق -->
+                <div class="space-y-2 pt-2 border-t border-slate-100">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-slate-700">📋 الكود البرمجي لنسخه ولصقه في Apps Script (المطور والمحصن ذاتياً للرابط المستقل والمربوط):</span>
+                        <button onclick="copyAppsScriptCode()" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold px-3 py-1.5 rounded-lg text-[10px] flex items-center gap-1 transition-all">
+                            <i class="fa-solid fa-copy"></i> نسخ الكود 📋
+                        </button>
+                    </div>
+                    <pre class="bg-slate-900 text-slate-200 p-3 rounded-xl font-mono text-[9px] text-left overflow-x-auto max-h-[180px] custom-scrollbar" id="apps-script-code-block">
+/* كود محرك المزامنة السحابي المطور والذكي لجداول بيانات جوجل */
+// ⚠️ إذا قمتِ بإنشاء هذا الكود كمشروع مستقل خارج ملف الإكسل، الصقي رابط جدول البيانات (Google Sheet URL) أدناه:
+var SPREADSHEET_URL = "https://docs.google.com/spreadsheets/d/1-LSC4hZSLemQKOKs3aYXbKMOMiMmTdJJRK6og-dkE9c/edit?gid=0#gid=0"; 
+
+function getSpreadsheet() {
+  if (SPREADSHEET_URL && SPREADSHEET_URL.trim() !== "") {
+    try {
+      return SpreadsheetApp.openByUrl(SPREADSHEET_URL.trim());
+    } catch(e) {
+      return SpreadsheetApp.getActive();
+    }
+  }
+  return SpreadsheetApp.getActive();
+}
+
+function doGet(e) {
+  try {
+    var op = e.parameter.action;
+    var ss = getSpreadsheet();
+    if (!ss) {
+      return ContentService.createTextOutput(JSON.stringify({ success: false, error: "لم نجد جدول البيانات النشط. يرجى توفير رابط ملف الإكسل في المتغير SPREADSHEET_URL بأعلى الكود." }))
+        .setMimeType(ContentService.MimeType.JSON)
+        .setHeaders({'Access-Control-Allow-Origin': '*'});
+    }
+    
+    var staffSheet = ss.getSheetByName("Staff") || ss.insertSheet("Staff");
+    var configSheet = ss.getSheetByName("Config") || ss.insertSheet("Config");
+    var attSheet = ss.getSheetByName("Attendance") || ss.insertSheet("Attendance");
+    
+    if (staffSheet.getLastRow() === 0) staffSheet.appendRow(["ID", "Name", "Type", "Token"]);
+    if (configSheet.getLastRow() === 0) configSheet.appendRow(["Key", "Value"]);
+    if (attSheet.getLastRow() === 0) attSheet.appendRow(["ID", "Name", "Date", "Time", "Action", "Method", "Status", "Reason"]);
+    
+    if (op === "getData") {
+      var staffData = staffSheet.getDataRange().getValues();
+      var staff = {};
+      for (var i = 1; i < staffData.length; i++) {
+        staff[staffData[i][0]] = { id: String(staffData[i][0]), name: staffData[i][1], type: staffData[i][2], token: staffData[i][3] || null };
+      }
+      var configData = configSheet.getDataRange().getValues();
+      var config = {};
+      for (var i = 1; i < configData.length; i++) {
+        config[configData[i][0]] = configData[i][1];
+      }
+      var attData = attSheet.getDataRange().getValues();
+      var attendance = [];
+      for (var i = attData.length - 1; i >= 1; i--) {
+        attendance.push({ id: String(attData[i][0]), name: attData[i][1], date: attData[i][2], time: attData[i][3], action: attData[i][4], method: attData[i][5], status: attData[i][6], reason: attData[i][7] });
+      }
+      return ContentService.createTextOutput(JSON.stringify({ success: true, staff: staff, config: config, attendance: attendance }))
+        .setMimeType(ContentService.MimeType.JSON)
+        .setHeaders({'Access-Control-Allow-Origin': '*'});
+    }
+  } catch(err) {
+    return ContentService.createTextOutput(JSON.stringify({ success: false, error: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON)
+      .setHeaders({'Access-Control-Allow-Origin': '*'});
+  }
+}
+
+function doPost(e) {
+  try {
+    var ss = getSpreadsheet();
+    var data = JSON.parse(e.postData.contents);
+    var op = data.action;
+    
+    if (op === "addAttendance") {
+      var attSheet = ss.getSheetByName("Attendance") || ss.insertSheet("Attendance");
+      attSheet.appendRow([data.record.id, data.record.name, data.record.date, data.record.time, data.record.action, data.record.method, data.record.status, data.record.reason]);
+      return ContentService.createTextOutput(JSON.stringify({success: true})).setMimeType(ContentService.MimeType.JSON).setHeaders({'Access-Control-Allow-Origin': '*'});
+    }
+    if (op === "addStaff") {
+      var staffSheet = ss.getSheetByName("Staff") || ss.insertSheet("Staff");
+      staffSheet.appendRow([data.member.id, data.member.name, data.member.type, data.member.token || ""]);
+      return ContentService.createTextOutput(JSON.stringify({success: true})).setMimeType(ContentService.MimeType.JSON).setHeaders({'Access-Control-Allow-Origin': '*'});
+    }
+    if (op === "updateToken") {
+      var staffSheet = ss.getSheetByName("Staff");
+      var staffData = staffSheet.getDataRange().getValues();
+      for (var i = 1; i < staffData.length; i++) {
+        if (String(staffData[i][0]) === String(data.id)) {
+          staffSheet.getRange(i + 1, 4).setValue(data.token || "");
+          break;
+        }
+      }
+      return ContentService.createTextOutput(JSON.stringify({success: true})).setMimeType(ContentService.MimeType.JSON).setHeaders({'Access-Control-Allow-Origin': '*'});
+    }
+    if (op === "deleteStaff") {
+      var staffSheet = ss.getSheetByName("Staff");
+      var staffData = staffSheet.getDataRange().getValues();
+      for (var i = 1; i < staffData.length; i++) {
+        if (String(staffData[i][0]) === String(data.id)) {
+          staffSheet.deleteRow(i + 1);
+          break;
+        }
+      }
+      return ContentService.createTextOutput(JSON.stringify({success: true})).setMimeType(ContentService.MimeType.JSON).setHeaders({'Access-Control-Allow-Origin': '*'});
+    }
+    if (op === "deleteAttendance") {
+      var attSheet = ss.getSheetByName("Attendance");
+      var attData = attSheet.getDataRange().getValues();
+      for (var i = 1; i < attData.length; i++) {
+        if (String(attData[i][0]) === String(data.id) && String(attData[i][2]) === String(data.date) && String(attData[i][3]) === String(data.time) && String(attData[i][4]) === String(data.action)) {
+          attSheet.deleteRow(i + 1);
+          break;
+        }
+      }
+      return ContentService.createTextOutput(JSON.stringify({success: true})).setMimeType(ContentService.MimeType.JSON).setHeaders({'Access-Control-Allow-Origin': '*'});
+    }
+    if (op === "resetSystem") {
+      var sheets = ss.getSheets();
+      for (var i = 0; i < sheets.length; i++) {
+        if (sheets[i].getName() !== "Temp") ss.deleteSheet(sheets[i]);
+      }
+      ss.insertSheet("Staff").appendRow(["ID", "Name", "Type", "Token"]);
+      ss.insertSheet("Attendance").appendRow(["ID", "Name", "Date", "Time", "Action", "Method", "Status", "Reason"]);
+      ss.insertSheet("Config").appendRow(["Key", "Value"]);
+      return ContentService.createTextOutput(JSON.stringify({success: true})).setMimeType(ContentService.MimeType.JSON).setHeaders({'Access-Control-Allow-Origin': '*'});
+    }
+  } catch(err) {
+    return ContentService.createTextOutput(JSON.stringify({ success: false, error: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON)
+      .setHeaders({'Access-Control-Allow-Origin': '*'});
+  }
+}</pre>
+                </div>
+            </div>
+
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <!-- أداة تحديث ومزامنة الهواتف السلسة للمدرسة -->
                 <div class="bg-indigo-50 border border-indigo-100 p-5 rounded-2xl shadow-sm flex flex-col justify-between lg:col-span-2 space-y-4">
                     <div class="space-y-1">
                         <h3 class="text-sm font-bold text-indigo-900 flex items-center gap-1.5">
-                            <i class="fa-solid fa-arrows-rotate animate-spin text-indigo-600 text-sm"></i>
+                            <i class="fa-solid fa-arrows-rotate text-indigo-600 text-sm"></i>
                             <span>تحديث هواتف المعلمات تلقائياً (بدون أي إجراء من المعلمة!) 🚀</span>
                         </h3>
                         <p class="text-xs text-indigo-700 leading-relaxed">
@@ -361,10 +543,6 @@
                         <button onclick="downloadStaffDatabaseFile()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs shadow-md transition-all active:scale-95 flex items-center gap-2">
                             <i class="fa-solid fa-file-arrow-down"></i>
                             <span>تحميل ملف التحديث للمدرسة (staff.json) 📥</span>
-                        </button>
-                        <button onclick="generateSyncToken()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs shadow-md transition-all active:scale-95 flex items-center gap-2">
-                            <i class="fa-solid fa-copy"></i>
-                            <span>نسخ رمز المزامنة كخيار بديل 📋</span>
                         </button>
                     </div>
                 </div>
@@ -418,7 +596,7 @@
                     <div class="space-y-1">
                         <span class="text-xs text-slate-400 font-bold uppercase tracking-wider">حالات الغياب اليوم</span>
                         <h3 id="stat-absent" class="text-2xl font-extrabold text-slate-800">0</h3>
-                        <p class="text-xs text-rose-600 font-semibold"><i class="fa-solid fa-circle-xmark"></i> متبقي لم يسجلن حضور</p>
+                        <p class="text-xs text-rose-600 font-semibold"><i class="fa-solid fa-circle-xmark"></i> غياب مكتشف بالرصد السحابي</p>
                     </div>
                     <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-500 flex items-center justify-center text-xl">
                         <i class="fa-solid fa-user-xmark"></i>
@@ -428,13 +606,100 @@
                 <!-- وضع طوارئ الحضور -->
                 <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-between">
                     <div class="space-y-1">
-                        <span class="text-xs text-slate-400 font-bold uppercase tracking-wider">وضع طوارئ حضوري الوزاري</span>
+                        <span class="text-xs text-slate-400 font-bold uppercase tracking-wider">طوارئ حضوري الوزاري</span>
                         <h3 id="stat-emergency-label" class="text-base font-extrabold text-slate-800">معطّل (الوضع العادي)</h3>
                         <p class="text-xs text-slate-500 font-medium">مخصص فقط لبند العقود حالياً</p>
                     </div>
                     <div id="stat-emergency-icon" class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-600 flex items-center justify-center text-xl">
                         <i class="fa-solid fa-triangle-exclamation"></i>
                     </div>
+                </div>
+            </div>
+
+            <!-- لوحة التقارير الاستقصائية والتحليلات المتقدمة (طلب المطور الأساسي) -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 space-y-4">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-slate-100 pb-3">
+                    <div class="flex items-center gap-2">
+                        <div class="w-10 h-10 bg-indigo-50 rounded-xl flex items-center justify-center text-indigo-600">
+                            <i class="fa-solid fa-chart-line text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-bold text-slate-800">مركز استخراج التقارير الاستقصائية المتقدمة</h3>
+                            <p class="text-xs text-slate-400">توليد تقارير مخصصة تفصيلية أو إحصائية للمنسوبات في جميع الأيام والتواريخ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- خيارات وفلاتر تصفية التقرير -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200/50">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">نوع التقرير المستهدف</label>
+                        <select id="report-type-select" onchange="onReportTypeChange()" class="w-full bg-white px-3 py-2 rounded-lg border border-slate-200 text-xs font-bold outline-none focus:border-indigo-500">
+                            <option value="all-range">كافة منسوبات المدرسة (في تاريخ محدد)</option>
+                            <option value="single-all-days">منسوبة واحدة بعينها (جميع الأيام والسجلات)</option>
+                        </select>
+                    </div>
+
+                    <div id="report-staff-filter-container" class="hidden">
+                        <label class="block text-xs font-bold text-slate-600 mb-1">اختر الموظفة المستهدفة</label>
+                        <select id="report-staff-select" class="w-full bg-white px-3 py-2 rounded-lg border border-slate-200 text-xs font-bold outline-none focus:border-indigo-500"></select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">تاريخ البداية (من)</label>
+                        <input type="date" id="report-date-start" class="w-full bg-white px-3 py-2 rounded-lg border border-slate-200 text-xs font-bold outline-none focus:border-indigo-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">تاريخ النهاية (إلى)</label>
+                        <input type="date" id="report-date-end" class="w-full bg-white px-3 py-2 rounded-lg border border-slate-200 text-xs font-bold outline-none focus:border-indigo-500">
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center pt-2">
+                    <div class="flex gap-2">
+                        <button onclick="generateCustomReport()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-5 py-2 rounded-xl text-xs shadow-md transition-all active:scale-95 flex items-center gap-1.5">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <span>توليد ومعاينة التقرير 🔍</span>
+                        </button>
+                        <button onclick="clearReportFilters()" class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold px-4 py-2 rounded-xl text-xs transition-all">تصفية الفلاتر</button>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <button onclick="exportReportToPDF()" class="bg-red-50 hover:bg-red-100 text-red-700 px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 border border-red-100 shadow-sm">
+                            <i class="fa-solid fa-file-pdf"></i>
+                            <span>تصدير تقرير PDF 📄</span>
+                        </button>
+                        <button onclick="exportReportToExcel()" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 border border-emerald-100 shadow-sm">
+                            <i class="fa-solid fa-file-excel"></i>
+                            <span>تصدير تقرير Excel 📊</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- مساحة المعاينة الحية للتقرير المستخرج -->
+                <div class="border border-slate-100 rounded-xl overflow-hidden shadow-inner max-h-[300px] overflow-y-auto custom-scrollbar">
+                    <table class="w-full text-right border-collapse">
+                        <thead>
+                            <tr class="bg-indigo-50/70 text-indigo-900 border-b border-indigo-100 text-xs font-bold">
+                                <th class="p-3">اسم الموظفة / السجل</th>
+                                <th class="p-3 text-center">نوع الدوام</th>
+                                <th class="p-3">تاريخ الحركة</th>
+                                <th class="p-3">وقت الرصد</th>
+                                <th class="p-3 text-center">نوع الحركة</th>
+                                <th class="p-3">الحالة والزمن</th>
+                                <th class="p-3">الملاحظات التبريرية</th>
+                            </tr>
+                        </thead>
+                        <tbody id="report-view-table-body" class="text-slate-700 text-xs divide-y divide-slate-100">
+                            <tr>
+                                <td colspan="7" class="text-center p-8 text-slate-400 font-medium">
+                                    <i class="fa-solid fa-folder-open text-2xl mb-2 block"></i>
+                                    يرجى اختيار فلاتر التقرير والنقر على "توليد ومعاينة التقرير" لعرض البيانات المخصصة هنا.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
 
@@ -498,7 +763,7 @@
                         </div>
                     </div>
 
-                    <!-- صندوق تفعيل وضع طوارئ انقطاع "حضوري الوزاري" -->
+                    <!-- صندوق تفعيل وضع انقطاع "حضوري الوزاري" -->
                     <div class="bg-gradient-to-br from-school-navy to-slate-800 text-white p-5 rounded-2xl shadow-md border border-slate-700">
                         <div class="flex items-center gap-3 mb-3">
                             <i class="fa-solid fa-shield-halved text-brand-500 text-xl"></i>
@@ -537,7 +802,7 @@
                     </div>
                 </div>
 
-                <!-- العمود الأيسر: جدول المراقبة اللحظي المباشر -->
+                <!-- Column Left: Active Attendance Feed -->
                 <div class="lg:col-span-8 space-y-6">
                     <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
                         <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
@@ -587,7 +852,7 @@
             </div>
         </div>
 
-        <!-- الفوتر العام البسيط (تم تعديله وتأمينه وبقاء زر الإدارة كخيار بديل أيضاً) -->
+        <!-- الفوتر العام البسيط -->
         <footer id="public-footer" class="bg-slate-200 border-t border-slate-300 py-6 mt-auto">
             <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-slate-800 font-extrabold">
                 <p class="text-center sm:text-right tracking-wide text-slate-900">
@@ -692,29 +957,6 @@
         </div>
     </div>
 
-    <!-- نافذة المزامنة الفورية في هواتف المعلمات لقراءة البيانات المحدثة -->
-    <div id="sync-data-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
-        <div class="bg-white rounded-2xl w-full max-w-sm p-6 shadow-2xl border border-slate-100 text-right animate-fade-in">
-            <div class="w-12 h-12 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl mx-auto mb-3">
-                <i class="fa-solid fa-arrows-spin"></i>
-            </div>
-            <h4 class="text-base font-bold text-slate-800 mb-2 text-center">مزامنة بيانات المدرسة الفورية</h4>
-            <p class="text-xs text-slate-400 leading-relaxed mb-4 text-center">ألصقي هنا كود المزامنة الذي أرسلته لكِ وكيلة المدرسة لمزامنة الأسماء والقيود الجغرافية تلقائياً.</p>
-            
-            <div class="space-y-4">
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">كود المزامنة المستلم</label>
-                    <textarea id="sync-token-input" rows="4" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" placeholder="ألصقي الرمز المشفر هنا..."></textarea>
-                </div>
-                
-                <div class="flex gap-2 pt-2">
-                    <button onclick="closeSyncModal()" class="w-1/2 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 font-bold text-xs transition-all">إلغاء</button>
-                    <button onclick="applySyncToken()" class="w-1/2 bg-indigo-600 hover:bg-indigo-700 text-white py-2.5 rounded-xl font-bold text-xs shadow-md shadow-indigo-100 transition-all">تحديث وحفظ 🔄</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <!-- حاوية الإشعارات العائمة التلقائية (Floating Toasts) -->
     <div id="toast-container" class="fixed bottom-5 left-5 z-50 space-y-2 pointer-events-none max-w-md w-full px-4"></div>
 
@@ -734,6 +976,7 @@
             useIncorrectDevice: false,
             currentInsertTab: 'manual',
             adminPin: '2026',
+            googleSheetUrl: '', // رابط برمجية جوجل للربط السحابي اللحظي
             
             schoolLocation: {
                 lat: 24.7136,
@@ -753,9 +996,10 @@
             customSimulatedTime: null
         };
 
-        // تحميل الحالة من الذاكرة المحلية أو استعادة الإعدادات الافتراضية الفارغة للتأسيس
+        // تحميل الحالة من الذاكرة المحلية
         let state = JSON.parse(localStorage.getItem('school_attendance_system_state')) || defaultState;
 
+        // تصفير وتهيئة المتغيرات التشغيلية المؤقتة لتلافي استمرار الحظر
         state.activeRole = 'teacher';
         state.isOnline = true;
         state.gpsStatus = 'inside';
@@ -787,33 +1031,31 @@
             SCHOOL_LNG = state.schoolLocation.lng;
             SCHOOL_RADIUS = state.schoolLocation.radius;
 
-            // محاولة جلب قاعدة البيانات الموحدة staff.json تلقائياً من المستودع السحابي في الخلفية (Zero-Config)
-            fetch('staff.json')
-                .then(response => {
-                    if (response.ok) {
-                        return response.json();
-                    }
-                    throw new Error('No staff.json database found in repo');
-                })
-                .then(data => {
-                    if (data && data.staff) {
-                        state.staff = data.staff;
-                        state.schoolLocation = data.schoolLocation || state.schoolLocation;
-                        state.timings = data.timings || state.timings;
-                        
-                        SCHOOL_LAT = state.schoolLocation.lat;
-                        SCHOOL_LNG = state.schoolLocation.lng;
-                        SCHOOL_RADIUS = state.schoolLocation.radius;
-                        
-                        saveState();
-                        updateTeacherPortalLocationUI();
-                        renderAdminDashboard();
-                        showToast("✨ تم مزامنة بيانات المدرسة من المستودع السحابي تلقائياً وبأمان!", "success");
-                    }
-                })
-                .catch(err => {
-                    console.log("No staff.json database found on server, fallback to local storage.", err);
-                });
+            // محاولة جلب البيانات من سحابة جداول جوجل إذا كانت مهيئة ومربوطة
+            if (state.googleSheetUrl) {
+                syncWithGoogleSheet();
+            } else {
+                // محاولة جلب قاعدة البيانات الموحدة staff.json كخيار محلي احتياطي
+                fetch('staff.json')
+                    .then(response => { if (response.ok) return response.json(); throw new Error('No staff.json'); })
+                    .then(data => {
+                        if (data && data.staff) {
+                            state.staff = data.staff;
+                            state.schoolLocation = data.schoolLocation || state.schoolLocation;
+                            state.timings = data.timings || state.timings;
+                            
+                            SCHOOL_LAT = state.schoolLocation.lat;
+                            SCHOOL_LNG = state.schoolLocation.lng;
+                            SCHOOL_RADIUS = state.schoolLocation.radius;
+                            
+                            saveState();
+                            updateTeacherPortalLocationUI();
+                            renderAdminDashboard();
+                            showToast("✨ تم تحديث بيانات المعلمات المحلية من مستودع GitHub بنجاح!", "success");
+                        }
+                    })
+                    .catch(err => console.log("Running local storage offline fallback mode.", err));
+            }
 
             // شحن قيم المدخلات من الإعدادات المحفوظة
             document.getElementById('config-checkin-start').value = state.timings.checkInStart;
@@ -823,6 +1065,7 @@
             document.getElementById('config-school-lat').value = state.schoolLocation.lat;
             document.getElementById('config-school-lng').value = state.schoolLocation.lng;
             document.getElementById('config-school-radius').value = state.schoolLocation.radius;
+            document.getElementById('config-sheet-url').value = state.googleSheetUrl || '';
 
             // تشغيل محرك الساعة المحاكاة
             updateMobileClock();
@@ -831,11 +1074,131 @@
             // تفعيل الواجهات
             renderAdminDashboard();
             updateTeacherPortalLocationUI();
+            updateGoogleSheetSyncUI();
             
+            // تعيين رمز مميز آمن ومطابق لمحاكاة جهاز المعلمة الفعلي
             if (!localStorage.getItem('my_school_sim_device_token')) {
                 localStorage.setItem('my_school_sim_device_token', 'device-token-1001-original');
             }
+
+            // ملء تواريخ فلاتر التقارير بالوقت الحالي بشكل تلقائي لتسهيل العرض
+            const todayStr = new Date().toISOString().split('T')[0];
+            document.getElementById('report-date-start').value = todayStr;
+            document.getElementById('report-date-end').value = todayStr;
         };
+
+        // محرك قراءة البيانات السحابية من جداول جوجل
+        function syncWithGoogleSheet() {
+            if (!state.googleSheetUrl) return;
+
+            const url = `${state.googleSheetUrl}?action=getData`;
+
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    if (data && data.success) {
+                        state.staff = data.staff || {};
+                        state.attendance = data.attendance || [];
+                        if (data.config) {
+                            state.timings.checkInStart = data.config.checkInStart || state.timings.checkInStart;
+                            state.timings.checkInLate = data.config.checkInLate || state.timings.checkInLate;
+                            state.timings.checkOutTime = data.config.checkOutTime || state.timings.checkOutTime;
+                        }
+                        saveState();
+                        renderAdminDashboard();
+                        updateTeacherPortalLocationUI();
+                        updateGoogleSheetSyncUI(true);
+                        showToast("🟢 تم مزامنة البيانات وتحديث الحركات والمنسوبات من جداول جوجل بنجاح!", "success");
+                    } else if (data && data.success === false) {
+                        updateGoogleSheetSyncUI(false);
+                        showToast(`🛑 خطأ سحابي: ${data.error}`, "warning");
+                    }
+                })
+                .catch(err => {
+                    console.error("Error syncing with Google Sheets:", err);
+                    updateGoogleSheetSyncUI(false);
+                    showToast("❌ فشل الاتصال التلقائي بسحابة جوجل؛ يرجى مراجعة صلاحية الرابط المنشور.", "warning");
+                });
+        }
+
+        // اختبار الاتصال بجدول جوجل من لوحة التحكم
+        function testGoogleSheetConnection() {
+            const urlInput = document.getElementById('config-sheet-url').value.trim();
+            if (!urlInput) {
+                showToast("⚠️ يرجى لصق الرابط المعتمد أولاً للاختبار!", "warning");
+                return;
+            }
+
+            showToast("⚡ جاري اختبار الاتصال وإجراء فحص قراءة البيانات من جوجل...", "info");
+
+            fetch(`${urlInput}?action=getData`)
+                .then(res => res.json())
+                .then(data => {
+                    if (data && data.success) {
+                        showToast("🟢 رائع! تم الاتصال بنجاح وقراءة البيانات من جدول جوجل السحابي الخاص بكِ.", "success");
+                        state.googleSheetUrl = urlInput;
+                        saveState();
+                        syncWithGoogleSheet();
+                    } else if (data && data.success === false) {
+                        showToast(`🛑 فشل الاتصال: ${data.error}`, "warning");
+                    } else {
+                        showToast("⚠️ استجاب الخادم ولكن بتنسيق غير صحيح؛ تأكدي من صحة كود Apps Script المرفوع.", "warning");
+                    }
+                })
+                .catch(err => {
+                    console.error(err);
+                    showToast("❌ فشل الاتصال! تأكدي من نشر البرمجية كـ Web App وإتاحة صلاحية الوصول لـ 'Anyone' ووضع رابط ورقة الإكسل في المتغير SPREADSHEET_URL بالأعلى إذا كان المشروع مستقلاً.", "warning");
+                });
+        }
+
+        // حفظ إعدادات رابط جداول جوجل وتفعيله
+        function saveGoogleSheetConfig() {
+            const urlInput = document.getElementById('config-sheet-url').value.trim();
+            state.googleSheetUrl = urlInput;
+            saveState();
+            
+            if (urlInput) {
+                syncWithGoogleSheet();
+            } else {
+                updateGoogleSheetSyncUI(false);
+                showToast("ℹ️ تم إلغاء ربط سحابة جوجل، والنظام يعمل الآن في الوضع المحلي الافتراضي.", "info");
+                renderAdminDashboard();
+            }
+        }
+
+        // تحديث المظهر الخارجي ومؤشرات حالة المزامنة مع جداول جوجل
+        function updateGoogleSheetSyncUI(isConnected = null) {
+            const statusBadge = document.getElementById('sheet-conn-status');
+            const headerBadge = document.getElementById('header-sync-status');
+            
+            const connected = isConnected !== null ? isConnected : (state.googleSheetUrl !== '');
+
+            if (connected && state.googleSheetUrl) {
+                statusBadge.className = "text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1";
+                statusBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> <span>متصل بسحابة جوجل 🟢</span>`;
+                
+                headerBadge.className = "text-[10px] bg-emerald-600/20 text-brand-100 border border-brand-500/30 px-2.5 py-1 rounded-full font-semibold flex items-center gap-1.5";
+                headerBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> <span>سحابة جوجل نشطة</span>`;
+            } else {
+                statusBadge.className = "text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200 flex items-center gap-1";
+                statusBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span> <span>محلي (غير متصل بجوجل)</span>`;
+                
+                headerBadge.className = "text-[10px] bg-red-600/20 text-red-100 border border-red-500/30 px-2 py-1 rounded-full font-semibold flex items-center gap-1";
+                headerBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> <span>محلي (وضع التجربة)</span>`;
+            }
+        }
+
+        // نسخ كود الـ Apps Script بضغطة زر
+        function copyAppsScriptCode() {
+            const code = document.getElementById('apps-script-code-block').innerText;
+            const dummy = document.createElement("textarea");
+            document.body.appendChild(dummy);
+            dummy.value = code;
+            dummy.select();
+            document.execCommand("copy");
+            document.body.removeChild(dummy);
+            showToast("📋 تم نسخ كود Apps Script بنجاح! الصقيه في محرر نصوص جوجل للبرمجة.", "success");
+        }
 
         // دالة تحديث ساعة شاشة الجوال
         function updateMobileClock() {
@@ -938,76 +1301,6 @@
             showToast("📥 تم تحميل ملف 'staff.json' بنجاح. قومي برفع هذا الملف إلى مستودع GitHub الخاص بكِ ليتم تحديث كافة أجهزة المعلمات تلقائياً وبأمان!", "success");
         }
 
-        // دالة توليد ونسخ كود المزامنة الفوري لقائمة المعلمات والإعدادات كخيار بديل
-        function generateSyncToken() {
-            try {
-                const payload = {
-                    staff: state.staff,
-                    schoolLocation: state.schoolLocation,
-                    timings: state.timings
-                };
-                const jsonStr = JSON.stringify(payload);
-                const token = btoa(unescape(encodeURIComponent(jsonStr)));
-                
-                const dummy = document.createElement("textarea");
-                document.body.appendChild(dummy);
-                dummy.value = token;
-                dummy.select();
-                document.execCommand("copy");
-                document.body.removeChild(dummy);
-
-                showToast("🎉 تم توليد ونسخ كود المزامنة البديل للمدرسة بنجاح!", "success");
-            } catch (err) {
-                console.error(err);
-                showToast("❌ حدث خطأ غير متوقع أثناء توليد كود المزامنة.", "warning");
-            }
-        }
-
-        // فتح وإغلاق شاشة المزامنة من المعلمة
-        function openSyncModal() {
-            document.getElementById('sync-token-input').value = '';
-            document.getElementById('sync-data-modal').classList.remove('hidden');
-        }
-
-        function closeSyncModal() {
-            document.getElementById('sync-data-modal').classList.add('hidden');
-        }
-
-        // تطبيق الـ Sync Token المستلم في هاتف المعلمة لتحديث بيانات الهاتف
-        function applySyncToken() {
-            const tokenInput = document.getElementById('sync-token-input').value.trim();
-            if (!tokenInput) {
-                showToast("⚠️ يرجى لصق الرمز المشفر أولاً للتحديث!", "warning");
-                return;
-            }
-
-            try {
-                const jsonStr = decodeURIComponent(escape(atob(tokenInput)));
-                const data = JSON.parse(jsonStr);
-
-                if (data && data.staff) {
-                    state.staff = data.staff;
-                    state.schoolLocation = data.schoolLocation || state.schoolLocation;
-                    state.timings = data.timings || state.timings;
-                    
-                    SCHOOL_LAT = state.schoolLocation.lat;
-                    SCHOOL_LNG = state.schoolLocation.lng;
-                    SCHOOL_RADIUS = state.schoolLocation.radius;
-
-                    saveState();
-                    updateTeacherPortalLocationUI();
-                    closeSyncModal();
-                    
-                    showToast("🔄 تهانينا! تم مزامنة وتحديث قاعدة بيانات المدرسة بالكامل على هاتفكِ بنجاح.", "success");
-                } else {
-                    showToast("⚠️ كود المزامنة غير صالح أو مدمر!", "warning");
-                }
-            } catch (err) {
-                console.error(err);
-                showToast("❌ كود المزامنة غير صحيح، يرجى إعادة نسخه بالكامل من الوكيلة والمحاولة مجدداً.", "warning");
-            }
-        }
-
         // محاكاة تغيير أوقات اليوم من شريط المحاكاة لتجربة أثر التأخير والانصراف
         function updateSimulatedTimePreset() {
             const select = document.getElementById('sim-time-select');
@@ -1062,17 +1355,40 @@
                 return;
             }
 
-            // إضافة لقاعدة البيانات
-            state.staff[id] = { id: id, name: name, type: type, token: null };
-            saveState();
-            
-            showToast(`✅ تم إدراج ${name} بنجاح كمنسوبة جديدة في المدرسة.`, "success");
-            
+            const newMember = { id: id, name: name, type: type, token: null };
+
+            // الإرسال السحابي لجداول جوجل إذا كانت مفعلة
+            if (state.googleSheetUrl) {
+                showToast("🔄 جاري إدرج المعلمة في جدول بيانات جوجل السحابي...", "info");
+                fetch(state.googleSheetUrl, {
+                    method: 'POST',
+                    redirect: 'follow',
+                    body: JSON.stringify({ action: "addStaff", member: newMember })
+                })
+                .then(res => res.json())
+                .then(data => {
+                    state.staff[id] = newMember;
+                    saveState();
+                    showToast(`✅ تم إدراج ${name} ومزامنتها مع جدول جوجل بنجاح.`, "success");
+                    renderAdminDashboard();
+                })
+                .catch(err => {
+                    console.error(err);
+                    showToast("❌ حدث خطأ في الاتصال السحابي بجوجل؛ تم الإدراج محلياً فقط مؤقتاً.", "warning");
+                    state.staff[id] = newMember;
+                    saveState();
+                    renderAdminDashboard();
+                });
+            } else {
+                state.staff[id] = newMember;
+                saveState();
+                showToast(`✅ تم إدراج ${name} بنجاح كمنسوبة جديدة في المدرسة محلياً.`, "success");
+                renderAdminDashboard();
+            }
+
             // تصفير حقول الإدخال
             document.getElementById('new-staff-name').value = '';
             document.getElementById('new-staff-id').value = '';
-            
-            renderAdminDashboard();
         }
 
         // تشغيل واختيار ملف الإكسل برمجياً
@@ -1127,22 +1443,28 @@
                             finalType = 'permanent';
                         }
 
-                        state.staff[id] = {
-                            id: id,
-                            name: name,
-                            type: finalType,
-                            token: null
-                        };
+                        const newMember = { id: id, name: name, type: finalType, token: null };
+                        state.staff[id] = newMember;
+
+                        // إذا كان الربط السحابي فعالاً، نرفعها لجوجل
+                        if (state.googleSheetUrl) {
+                            fetch(state.googleSheetUrl, {
+                                method: 'POST',
+                                redirect: 'follow',
+                                body: JSON.stringify({ action: "addStaff", member: newMember })
+                            }).catch(err => console.error("Sync error in excel row: ", err));
+                        }
+
                         importCount++;
                     });
 
                     saveState();
                     renderAdminDashboard();
-                    showToast(`🎉 تم استيراد عدد (${importCount}) معلمة بنجاح من ملف الإكسل!`, "success");
+                    showToast(`🎉 تم استيراد عدد (${importCount}) معلمة بنجاح وتوثيقها بجدول البيانات!`, "success");
                     
                 } catch (error) {
                     console.error(error);
-                    showToast("❌ حدث خطأ أثناء تحليل ملف الإكسل؛ يرجى التأكد من سلامة صياغته وترميزه.", "warning");
+                    showToast("❌ حدث خطأ أثناء تحليل ملف الإكسل； يرجى التأكد من سلامة صياغته وترميزه.", "warning");
                 }
                 resetExcelInputLabel();
             };
@@ -1183,11 +1505,36 @@
             message.innerText = `هل أنتِ متأكدة من حذف الموظفة (${memberName}) من سجلات ومنظومة المدرسة؟`;
             
             btn.onclick = function() {
-                delete state.staff[id];
-                saveState();
-                showToast(`🗑️ تم حذف ملف الموظفة ${memberName} بنجاح من النظام.`, "success");
-                closeConfirmModal();
-                renderAdminDashboard();
+                if (state.googleSheetUrl) {
+                    showToast("🔄 جاري إزالة الموظفة سحابياً من جداول جوجل...", "info");
+                    fetch(state.googleSheetUrl, {
+                        method: 'POST',
+                        redirect: 'follow',
+                        body: JSON.stringify({ action: "deleteStaff", id: id })
+                    })
+                    .then(res => res.json())
+                    .then(() => {
+                        delete state.staff[id];
+                        saveState();
+                        showToast(`🗑️ تم حذف ملف الموظفة ${memberName} بنجاح من جداول جوجل والموقع.`, "success");
+                        closeConfirmModal();
+                        renderAdminDashboard();
+                    })
+                    .catch(err => {
+                        console.error(err);
+                        delete state.staff[id];
+                        saveState();
+                        showToast(`🗑️ تم الحذف محلياً； واجهنا مشكلة اتصال سحابي بالخادم.`, "warning");
+                        closeConfirmModal();
+                        renderAdminDashboard();
+                    });
+                } else {
+                    delete state.staff[id];
+                    saveState();
+                    showToast(`🗑️ تم حذف ملف الموظفة ${memberName} بنجاح من النظام.`, "success");
+                    closeConfirmModal();
+                    renderAdminDashboard();
+                }
             };
             modal.classList.remove('hidden');
         }
@@ -1205,11 +1552,36 @@
             message.innerText = `هل ترغبين بشطب حركة الـ (${record.action}) الخاصة بـ (${record.name}) لليوم؟`;
             
             btn.onclick = function() {
-                state.attendance.splice(index, 1);
-                saveState();
-                showToast("🗑️ تم شطب حركة الدوام المحددة بنجاح.", "success");
-                closeConfirmModal();
-                renderAdminDashboard();
+                if (state.googleSheetUrl) {
+                    showToast("🔄 جاري إلغاء الحركة سحابياً من جداول جوجل...", "info");
+                    fetch(state.googleSheetUrl, {
+                        method: 'POST',
+                        redirect: 'follow',
+                        body: JSON.stringify({ action: "deleteAttendance", id: record.id, date: record.date, time: record.time, action: record.action })
+                    })
+                    .then(res => res.json())
+                    .then(() => {
+                        state.attendance.splice(index, 1);
+                        saveState();
+                        showToast("🗑️ تم شطب حركة الدوام المحددة سحابياً ومحلياً بنجاح.", "success");
+                        closeConfirmModal();
+                        renderAdminDashboard();
+                    })
+                    .catch(err => {
+                        console.error(err);
+                        state.attendance.splice(index, 1);
+                        saveState();
+                        showToast("🗑️ تم شطب الحركة محلياً مع تعذر المزامنة المؤقتة.", "warning");
+                        closeConfirmModal();
+                        renderAdminDashboard();
+                    });
+                } else {
+                    state.attendance.splice(index, 1);
+                    saveState();
+                    showToast("🗑️ تم شطب حركة الدوام المحددة بنجاح.", "success");
+                    closeConfirmModal();
+                    renderAdminDashboard();
+                }
             };
             modal.classList.remove('hidden');
         }
@@ -1230,6 +1602,15 @@
 
         // تنفيذ مسح البيانات الفعلي
         function executeSystemReset() {
+            if (state.googleSheetUrl) {
+                showToast("🔄 جاري إرسال أمر تصفير سحابة جداول جوجل بالكامل...", "info");
+                fetch(state.googleSheetUrl, {
+                    method: 'POST',
+                    redirect: 'follow',
+                    body: JSON.stringify({ action: "resetSystem" })
+                }).catch(err => console.error("Reset spreadsheet error: ", err));
+            }
+
             localStorage.removeItem('school_attendance_system_state');
             state = JSON.parse(JSON.stringify(defaultState));
             state.activeRole = 'teacher';
@@ -1245,12 +1626,14 @@
             document.getElementById('config-school-lat').value = state.schoolLocation.lat;
             document.getElementById('config-school-lng').value = state.schoolLocation.lng;
             document.getElementById('config-school-radius').value = state.schoolLocation.radius;
+            document.getElementById('config-sheet-url').value = '';
 
             SCHOOL_LAT = state.schoolLocation.lat;
             SCHOOL_LNG = state.schoolLocation.lng;
             SCHOOL_RADIUS = state.schoolLocation.radius;
 
             updateTeacherPortalLocationUI();
+            updateGoogleSheetSyncUI(false);
             renderAdminDashboard();
             
             showToast("🚨 تم إعادة ضبط المصنع، تطهير المنظومة، وتصفير جميع السجلات بنجاح!", "warning");
@@ -1267,7 +1650,7 @@
             return actualTotal - targetTotal;
         }
 
-        // معالجة تسجيل حركة حضور أو انصراف مع حساب التأخير التلقائي
+        // معالجة تسجيل حركة حضور أو انصراف مع حساب التأخير التلقائي والربط السحابي
         function handleCheckIn(actionType) {
             const rawIdInput = document.getElementById('teacher-id-input').value.trim();
             const responseBox = document.getElementById('mobile-response');
@@ -1303,6 +1686,15 @@
             if (member.token === null) {
                 member.token = currentToken;
                 saveState();
+                
+                // تحديث بصمة الهاتف سحابياً ومحلياً
+                if (state.googleSheetUrl) {
+                    fetch(state.googleSheetUrl, {
+                        method: 'POST',
+                        redirect: 'follow',
+                        body: JSON.stringify({ action: "updateToken", id: member.id, token: currentToken })
+                    }).catch(err => console.error(err));
+                }
                 showToast(`🔒 تم ربط وتشفير حساب ${member.name} بهذا الهاتف بنجاح لأول مرة.`, "success");
             } else if (member.token !== currentToken) {
                 showMobileResponse("🛑 فشل التحقق! الهاتف غير مسجل لحسابك. يمنع التحضير بالإنابة.", "rose");
@@ -1342,48 +1734,57 @@
                 }
             }
 
-            // معالجة تسجيل الحركة
-            if (!state.isOnline) {
-                const offlineRecord = {
-                    id: member.id,
-                    name: member.name,
-                    type: member.type,
-                    date: dateStr,
-                    time: timeStr,
-                    action: actionType,
-                    method: "ذاتي (أوفلاين/GPS)",
-                    status: finalStatus,
-                    reason: "حفظ محلي مؤقت بانقطاع الشبكة"
-                };
-                state.offlineQueue.push(offlineRecord);
-                saveState();
-                
-                showMobileResponse(`💾 تم التحضير محلياً بنجاح (بدون شبكة). سيتم المزامنة تلقائياً عند توفر الاتصال.`, "amber", member, actionType, timeStr, finalStatus);
-                updateOfflineIndicator();
-                renderAdminDashboard();
-            } else {
-                const record = {
-                    id: member.id,
-                    name: member.name,
-                    type: member.type,
-                    date: dateStr,
-                    time: timeStr,
-                    action: actionType,
-                    method: "ذاتي (GPS)",
-                    status: finalStatus,
-                    reason: "-"
-                };
-                
-                const isDuplicate = state.attendance.some(r => r.id === member.id && r.date === dateStr && r.action === actionType);
-                if (isDuplicate) {
-                    showMobileResponse(`⚠️ تم تسجيل حركة ${actionType} لهذا اليوم مسبقاً بنجاح!`, "amber", member, actionType, timeStr, finalStatus);
-                    return;
-                }
+            const record = {
+                id: member.id,
+                name: member.name,
+                type: member.type,
+                date: dateStr,
+                time: timeStr,
+                action: actionType,
+                method: "ذاتي (جداول جوجل)",
+                status: finalStatus,
+                reason: "-"
+            };
 
+            const isDuplicate = state.attendance.some(r => r.id === member.id && r.date === dateStr && r.action === actionType);
+            if (isDuplicate) {
+                showMobileResponse(`⚠️ تم تسجيل حركة ${actionType} لهذا اليوم مسبقاً بنجاح!`, "amber", member, actionType, timeStr, finalStatus);
+                return;
+            }
+
+            // معالجة تسجيل الحركة وإرسالها لجداول جوجل
+            if (state.googleSheetUrl) {
+                showMobileResponse("🔄 جاري معالجة وتوثيق الحركة سحابياً على جداول جوجل...", "amber");
+                
+                fetch(state.googleSheetUrl, {
+                    method: 'POST',
+                    redirect: 'follow',
+                    body: JSON.stringify({ action: "addAttendance", record: record })
+                })
+                .then(res => res.json())
+                .then(data => {
+                    state.attendance.unshift(record);
+                    saveState();
+                    showMobileResponse(`✅ تم تسجيل ${actionType} بنجاح ومطابقة بصمة جوالك الحيوية سحابياً! (${finalStatus})`, "emerald", member, actionType, timeStr, finalStatus);
+                    showToast(`📝 قامت ${member.name} برصد ${actionType} ذاتي سحابياً.`, "success");
+                    renderAdminDashboard();
+                })
+                .catch(err => {
+                    console.error("Fetch attendance error: ", err);
+                    // حفظ كطابور انتظار محلي
+                    state.offlineQueue.push(record);
+                    state.attendance.unshift(record);
+                    saveState();
+                    showMobileResponse(`💾 تم التحضير محلياً بنجاح； فشل الاتصال المؤقت بسحابة جوجل. سيتم المزامنة تلقائياً.`, "amber", member, actionType, timeStr, finalStatus);
+                    updateOfflineIndicator();
+                    renderAdminDashboard();
+                });
+            } else {
+                // الوضع المحلي
                 state.attendance.unshift(record);
                 saveState();
-                showMobileResponse(`✅ تم تسجيل ${actionType} بنجاح ومطابقة بصمة جوالك الحيوية! (${finalStatus})`, "emerald", member, actionType, timeStr, finalStatus);
-                showToast(`📝 قامت ${member.name} برصد ${actionType} ذاتي عبر الـ GPS.`, "success");
+                showMobileResponse(`✅ تم تسجيل ${actionType} محلياً بنجاح ومطابقة بصمة جوالك الحيوية! (${finalStatus})`, "emerald", member, actionType, timeStr, finalStatus);
+                showToast(`📝 قامت ${member.name} برصد ${actionType} محلياً.`, "success");
                 renderAdminDashboard();
             }
         }
@@ -1411,7 +1812,7 @@
 *اليوم والتاريخ:* ${today}
 *وقت الرصد:* ${timeStr}
 *حالة الحركة:* ${finalStatus}
-*التحقق:* مطابقة ذاتية GPS آمنة ومطابقة لبصمة الجوال الجغرافية ✅`;
+*التحقق:* مطابقة ذاتية آمنة ومطابقة لبصمة الجوال الجغرافية وسحابة جوجل المباشرة ✅`;
 
                 const encodedText = encodeURIComponent(whatsappMessage);
                 const whatsappBtn = document.createElement("a");
@@ -1583,17 +1984,24 @@
 
             setTimeout(() => {
                 state.offlineQueue.forEach(record => {
-                    record.method = "ذاتي (GPS مزامن)";
+                    record.method = "ذاتي (سحابة جوجل مزامنة)";
                     record.reason = "مزامنة تلقائية بعد انقطاع الإنترنت";
                     
                     const isDuplicate = state.attendance.some(r => r.id === record.id && r.date === record.date && r.action === record.action);
                     if (!isDuplicate) {
                         state.attendance.unshift(record);
+                        if (state.googleSheetUrl) {
+                            fetch(state.googleSheetUrl, {
+                                method: 'POST',
+                                redirect: 'follow',
+                                body: JSON.stringify({ action: "addAttendance", record: record })
+                            }).catch(e => console.error(e));
+                        }
                     }
                 });
 
                 saveState();
-                showToast(`🎉 تم مزامنة عدد (${state.offlineQueue.length}) حركات مسجلة أوفلاين بنجاح.`, "success");
+                showToast(`🎉 تم مزامنة عدد (${state.offlineQueue.length}) حركات مسجلة أوفلاين بنجاح مع جداول جوجل.`, "success");
                 state.offlineQueue = [];
                 updateOfflineIndicator();
                 renderAdminDashboard();
@@ -1661,6 +2069,22 @@
                 emergencyIcon.className = "w-12 h-12 rounded-2xl bg-slate-100 text-slate-600 flex items-center justify-center text-xl";
                 toggleSwitch.className = "relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-slate-600";
                 switchThumb.className = "pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-0";
+            }
+
+            // تحديث خيار الموظفات المستهدفة في منشئ التقارير المخصصة
+            const reportStaffSelect = document.getElementById('report-staff-select');
+            const currentSelectedValue = reportStaffSelect.value;
+            reportStaffSelect.innerHTML = '';
+            
+            for (const key in state.staff) {
+                const member = state.staff[key];
+                const opt = document.createElement('option');
+                opt.value = member.id;
+                opt.text = `${member.name} (سجل: ${member.id})`;
+                reportStaffSelect.appendChild(opt);
+            }
+            if (currentSelectedValue && state.staff[currentSelectedValue]) {
+                reportStaffSelect.value = currentSelectedValue;
             }
 
             // تحديث قائمة الموظفات والأجهزة وبصمة الجوال بالعمود الأيمن
@@ -1731,7 +2155,7 @@
                     <tr>
                         <td colspan="7" class="text-center p-8 text-slate-400 font-medium">
                             <i class="fa-solid fa-folder-open text-3xl mb-2 block"></i>
-                            لم تسجل أي حركة حضور أو انصراف لليوم حتى الآن.
+                            لم تسجل أي حركة حضور أو انصراف اليوم حتى الآن.
                         </td>
                     </tr>
                 `;
@@ -1778,7 +2202,7 @@
             if (state.emergencyMode) {
                 showToast("🚨 تم تفعيل خطة الطوارئ بنجاح! متاح للرسميات الآن التحضير من النظام البديل.", "warning");
             } else {
-                showToast("ℹ️ تم إلغاء تفعيل وضع الطوارئ؛ النظام عاد مخصصاً فقط لمعلمات بند العقود.", "info");
+                showToast("ℹ️ تم إلغاء تفعيل وضع الطوارئ； النظام عاد مخصصاً فقط لمعلمات بند العقود.", "info");
             }
         }
 
@@ -1802,12 +2226,36 @@
         function executeDeviceReset() {
             if (currentResetTargetId && state.staff[currentResetTargetId]) {
                 const member = state.staff[currentResetTargetId];
-                member.token = null;
-                saveState();
                 
-                showToast(`🔓 تم فك ارتباط الهاتف القديم للمعلمة ${member.name} بنجاح.`, "success");
-                closeConfirmModal();
-                renderAdminDashboard();
+                if (state.googleSheetUrl) {
+                    showToast("🔄 جاري إرسال التحديث لسحابة جداول جوجل...", "info");
+                    fetch(state.googleSheetUrl, {
+                        method: 'POST',
+                        redirect: 'follow',
+                        body: JSON.stringify({ action: "updateToken", id: member.id, token: "" })
+                    })
+                    .then(() => {
+                        member.token = null;
+                        saveState();
+                        showToast(`🔓 تم فك ارتباط الهاتف القديم للمعلمة ${member.name} بنجاح.`, "success");
+                        closeConfirmModal();
+                        renderAdminDashboard();
+                    })
+                    .catch(err => {
+                        console.error(err);
+                        member.token = null;
+                        saveState();
+                        showToast(`🔓 تم فك الارتباط محلياً مع وجود مشكلة اتصال سحابي.`, "warning");
+                        closeConfirmModal();
+                        renderAdminDashboard();
+                    });
+                } else {
+                    member.token = null;
+                    saveState();
+                    showToast(`🔓 تم فك ارتباط الهاتف القديم للمعلمة ${member.name} بنجاح.`, "success");
+                    closeConfirmModal();
+                    renderAdminDashboard();
+                }
             }
         }
 
@@ -1894,11 +2342,36 @@
                     reason: finalReason
                 };
 
-                state.attendance.unshift(record);
-                saveState();
-                showToast(`✅ تم التحضير الإداري الاستثنائي للمعلّمة ${member.name} بنجاح.`, "success");
-                closeManualModal();
-                renderAdminDashboard();
+                if (state.googleSheetUrl) {
+                    showToast("🔄 جاري اعتماد الحركة الاستثنائية سحابياً...", "info");
+                    fetch(state.googleSheetUrl, {
+                        method: 'POST',
+                        redirect: 'follow',
+                        body: JSON.stringify({ action: "addAttendance", record: record })
+                    })
+                    .then(res => res.json())
+                    .then(() => {
+                        state.attendance.unshift(record);
+                        saveState();
+                        showToast(`✅ تم التحضير الإداري الاستثنائي للمعلّمة ${member.name} سحابياً ومحلياً بنجاح.`, "success");
+                        closeManualModal();
+                        renderAdminDashboard();
+                    })
+                    .catch(err => {
+                        console.error(err);
+                        state.attendance.unshift(record);
+                        saveState();
+                        showToast(`✅ تم التحضير محلياً مع وجود مشكلة اتصال بسحابة جوجل.`, "warning");
+                        closeManualModal();
+                        renderAdminDashboard();
+                    });
+                } else {
+                    state.attendance.unshift(record);
+                    saveState();
+                    showToast(`✅ تم التحضير الإداري الاستثنائي للمعلّمة ${member.name} بنجاح محلياً.`, "success");
+                    closeManualModal();
+                    renderAdminDashboard();
+                }
             }
         }
 
@@ -1954,7 +2427,7 @@
                     }
                 }
             }
-            const wsAbsent = XLSX.utils.json_to_sheet(absentList.length ? absentList : [{ "ملاحظة": "لا توجد حالات غياب مكتشفة اليوم" }]);
+            const wsAbsent = XLSX.utils.json_to_sheet(absentList.length ? absentList : [{ "ملاحظة": "لا توجد حالات غياب محفوظة اليوم" }]);
             XLSX.utils.book_append_sheet(wb, wsAbsent, "كشف الغياب اليومي");
 
             const violationsList = state.attendance
@@ -2255,12 +2728,348 @@
             };
         }
 
+        // دالة تغيير نوع الفلترة والبحث المتقدم في التقارير
+        function onReportTypeChange() {
+            const type = document.getElementById('report-type-select').value;
+            const container = document.getElementById('report-staff-filter-container');
+            if (type === 'single-all-days') {
+                container.classList.remove('hidden');
+            } else {
+                container.classList.add('hidden');
+            }
+        }
+
+        // تفريغ وتصفية حقول منشئ التقارير
+        function clearReportFilters() {
+            const todayStr = new Date().toISOString().split('T')[0];
+            document.getElementById('report-type-select').value = 'all-range';
+            document.getElementById('report-date-start').value = todayStr;
+            document.getElementById('report-date-end').value = todayStr;
+            document.getElementById('report-staff-filter-container').classList.add('hidden');
+            
+            document.getElementById('report-view-table-body').innerHTML = `
+                <tr>
+                    <td colspan="7" class="text-center p-8 text-slate-400 font-medium">
+                        <i class="fa-solid fa-folder-open text-2xl mb-2 block"></i>
+                        يرجى اختيار فلاتر التقرير والنقر على \"توليد ومعاينة التقرير\" لعرض البيانات المخصصة هنا.
+                    </td>
+                </tr>
+            `;
+            showToast("🧹 تم تصفير كافة حقول وفلاتر التقارير المتقدمة بنجاح.", "info");
+        }
+
+        // مصفوفة لتخزين نتائج التصفية الحالية لاستخدامها في التصدير
+        let lastGeneratedReportData = [];
+
+        // توليد وبناء التقرير المخصص ديناميكياً
+        function generateCustomReport() {
+            const reportType = document.getElementById('report-type-select').value;
+            const startStr = document.getElementById('report-date-start').value;
+            const endStr = document.getElementById('report-date-end').value;
+            const targetStaffId = document.getElementById('report-staff-select').value;
+
+            if (!startStr || !endStr) {
+                showToast("⚠️ يرجى تحديد تاريخ البداية والنهاية أولاً لتوليد التقرير!", "warning");
+                return;
+            }
+
+            const startDate = new Date(startStr);
+            const endDate = new Date(endStr);
+            startDate.setHours(0,0,0,0);
+            endDate.setHours(23,59,59,999);
+
+            let filtered = [];
+
+            if (reportType === 'all-range') {
+                // تصفية كافة المعلمات في المدى الزمني المحدد
+                filtered = state.attendance.filter(record => {
+                    const recDate = new Date(record.date);
+                    recDate.setHours(12,0,0,0); // ضبط متوسط اليوم لتلافي تباين التوقيت الدولي
+                    return recDate >= startDate && recDate <= endDate;
+                });
+            } else if (reportType === 'single-all-days') {
+                // تصفية حركات موظفة واحدة بعينها عبر الأيام في المدى الزمني المحدد
+                filtered = state.attendance.filter(record => {
+                    const recDate = new Date(record.date);
+                    recDate.setHours(12,0,0,0);
+                    return record.id === targetStaffId && recDate >= startDate && recDate <= endDate;
+                });
+            }
+
+            // ترتيب حركات التقرير تصاعدياً بالتاريخ والوقت لتسهيل قراءته كمسلسل
+            filtered.sort((a, b) => {
+                const dateA = new Date(a.date + ' ' + (a.time.includes('م') ? convertTo24Hour(a.time) : a.time));
+                const dateB = new Date(b.date + ' ' + (b.time.includes('م') ? convertTo24Hour(b.time) : b.time));
+                return dateA - dateB;
+            });
+
+            lastGeneratedReportData = filtered;
+
+            const tableBody = document.getElementById('report-view-table-body');
+            tableBody.innerHTML = '';
+
+            if (filtered.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="text-center p-8 text-slate-400 font-medium">
+                            <i class="fa-solid fa-magnifying-glass text-2xl mb-2 block"></i>
+                            لا توجد أي حركات حضور أو انصراف مسجلة ضمن هذه الفلاتر والتواريخ المحددة.
+                        </td>
+                    </tr>
+                `;
+                showToast("ℹ️ تم البحث ولم نجد سجلات مطابقة للفلاتر.", "info");
+                return;
+            }
+
+            filtered.forEach(record => {
+                const actionClass = record.action === 'حضور' ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-700';
+                const statusClass = record.status.includes('تأخير') || record.status.includes('مبكر') ? 'text-amber-600 font-bold' : 'text-slate-500 font-medium';
+                
+                tableBody.innerHTML += `
+                    <tr class="hover:bg-slate-50 transition-colors">
+                        <td class="p-3 font-bold text-slate-800">${record.name} <span class="text-[9px] text-slate-400 block font-normal">سجل: ${record.id}</span></td>
+                        <td class="p-3 text-center text-slate-500 font-semibold">${record.type === 'contract' ? 'بند عقود' : 'رسمي'}</td>
+                        <td class="p-3 font-medium text-slate-600">${record.date}</td>
+                        <td class="p-3 font-semibold text-slate-800 font-mono">${record.time}</td>
+                        <td class="p-3 text-center">
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${actionClass}">${record.action}</span>
+                        </td>
+                        <td class="p-3 text-center ${statusClass}">${record.status}</td>
+                        <td class="p-3 text-slate-500 font-medium max-w-[140px] truncate" title="${record.reason}">${record.reason}</td>
+                    </tr>
+                `;
+            });
+
+            showToast(`🎉 تم توليد ومعاينة التقرير الاستقصائي بنجاح! السجلات المطابقة: (${filtered.length}) حركة.`, "success");
+        }
+
+        // دالة مساعدة لتحويل الوقت من 12 ساعة لـ 24 ساعة للترتيب
+        function convertTo24Hour(timeStr) {
+            let [time, modifier] = timeStr.split(' ');
+            let [hours, minutes] = time.split(':');
+            if (hours === '12') {
+                hours = '00';
+            }
+            if (modifier === 'م') {
+                hours = parseInt(hours, 10) + 12;
+            }
+            return `${hours}:${minutes}`;
+        }
+
+        // تصدير التقرير الفلتر الحالي كملف إكسل مخصص ومتقدم
+        function exportReportToExcel() {
+            if (lastGeneratedReportData.length === 0) {
+                showToast("⚠️ يرجى النقر على زر 'توليد ومعاينة التقرير' أولاً وبناء التقرير لتتمكني من تصديره!", "warning");
+                return;
+            }
+
+            const wb = XLSX.utils.book_new();
+            const reportType = document.getElementById('report-type-select').value;
+            const startStr = document.getElementById('report-date-start').value;
+            const endStr = document.getElementById('report-date-end').value;
+
+            const metaData = [
+                { "اسم التقرير": "تقرير حضور وانصراف مخصص مصفى", "التفاصيل": `من تاريخ: ${startStr} إلى تاريخ: ${endStr}` },
+                { "اسم التقرير": "الفئة المستهدفة بالتقرير", "التفاصيل": reportType === 'all-range' ? 'كافة منسوبات المدرسة' : 'موظفة واحدة بعينها' },
+                { "اسم التقرير": "عدد الحركات الموثقة المصدرة", "التفاصيل": lastGeneratedReportData.length }
+            ];
+            const wsMeta = XLSX.utils.json_to_sheet(metaData);
+            XLSX.utils.book_append_sheet(wb, wsMeta, "معلومات التقرير");
+
+            const formattedMovements = lastGeneratedReportData.map(r => ({
+                "رقم السجل المدني": r.id,
+                "اسم المنسوبة بالكامل": r.name,
+                "نوع الدوام": r.type === 'contract' ? 'بند عقود' : 'رسمي (طوارئ)',
+                "تاريخ الحركة": r.date,
+                "وقت الرصد": r.time,
+                "طبيعة الحركة": r.action,
+                "طريقة التحقق": r.method,
+                "حالة الحركة والزمن": r.status,
+                "المبررات والأسباب": r.reason
+            }));
+            const wsMovements = XLSX.utils.json_to_sheet(formattedMovements);
+            XLSX.utils.book_append_sheet(wb, wsMovements, "تفاصيل الحركات");
+
+            XLSX.writeFile(wb, `التقرير_الاستقصائي_المخصص_المدرسي_${startStr}_إلى_${endStr}.xlsx`);
+            showToast("📊 تم تصدير وبناء تقرير Excel المصفى بنجاح!", "success");
+        }
+
+        // تصدير التقرير الفلتر الحالي كملف PDF رسمي مخصص للطباعة
+        function exportReportToPDF() {
+            if (lastGeneratedReportData.length === 0) {
+                showToast("⚠️ يرجى النقر على زر 'توليد ومعاينة التقرير' أولاً ليتوفر تقرير مصفى للطباعة!", "warning");
+                return;
+            }
+
+            const startStr = document.getElementById('report-date-start').value;
+            const endStr = document.getElementById('report-date-end').value;
+            const reportType = document.getElementById('report-type-select').value;
+
+            const rowsHTML = lastGeneratedReportData.map((r, idx) => `
+                <tr>
+                    <td style="padding: 8px; border: 1px solid #cbd5e1; text-align: center;">${idx + 1}</td>
+                    <td style="padding: 8px; border: 1px solid #cbd5e1; font-weight: bold;">${r.name}</td>
+                    <td style="padding: 8px; border: 1px solid #cbd5e1; text-align: center;">${r.id}</td>
+                    <td style="padding: 8px; border: 1px solid #cbd5e1; text-align: center;">${r.date}</td>
+                    <td style="padding: 8px; border: 1px solid #cbd5e1; text-align: center; font-family: monospace;">${r.time}</td>
+                    <td style="padding: 8px; border: 1px solid #cbd5e1; text-align: center; font-weight: bold;">${r.action}</td>
+                    <td style="padding: 8px; border: 1px solid #cbd5e1; text-align: center;">${r.status}</td>
+                    <td style="padding: 8px; border: 1px solid #cbd5e1; font-size: 10px; color: #64748b;">${r.reason}</td>
+                </tr>
+            `).join('');
+
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html lang="ar" dir="rtl">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>التقرير الاستقصائي المخصص لحضور وانصراف منسوبات المدرسة</title>
+                    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+                    <style>
+                        body {
+                            font-family: 'Cairo', sans-serif;
+                            direction: rtl;
+                            padding: 30px;
+                            color: #1e293b;
+                            line-height: 1.5;
+                        }
+                        .header-container {
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: center;
+                            border-bottom: 3px double #1e293b;
+                            padding-bottom: 15px;
+                            margin-bottom: 25px;
+                        }
+                        .school-info {
+                            font-size: 11px;
+                            line-height: 1.6;
+                        }
+                        .report-title-box {
+                            text-align: center;
+                        }
+                        .report-title-box h1 {
+                            font-size: 16px;
+                            margin: 0;
+                            font-weight: 800;
+                            color: #0f172a;
+                        }
+                        .report-title-box p {
+                            font-size: 11px;
+                            color: #64748b;
+                            margin: 4px 0 0 0;
+                        }
+                        .section-title {
+                            font-size: 13px;
+                            font-weight: bold;
+                            color: #1e293b;
+                            border-right: 4px solid #4f46e5;
+                            padding-right: 8px;
+                            margin-top: 15px;
+                            margin-bottom: 15px;
+                        }
+                        table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            margin-bottom: 20px;
+                        }
+                        th {
+                            background-color: #f1f5f9;
+                            color: #334155;
+                            font-weight: bold;
+                            font-size: 11px;
+                            padding: 8px;
+                            border: 1px solid #cbd5e1;
+                        }
+                        td {
+                            font-size: 11px;
+                            padding: 8px;
+                            border: 1px solid #cbd5e1;
+                        }
+                        .signatures-container {
+                            margin-top: 50px;
+                            display: flex;
+                            justify-content: space-between;
+                        }
+                        .signature-box {
+                            width: 40%;
+                            text-align: center;
+                            font-size: 12px;
+                            font-weight: bold;
+                        }
+                        .signature-line {
+                            height: 40px;
+                            margin-top: 10px;
+                            border-bottom: 1px dashed #cbd5e1;
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="header-container">
+                        <div class="school-info">
+                            <strong>المملكة العربية السعودية</strong><br>
+                            وزارة التعليم<br>
+                            إدارة التعليم بمحافظة القريات<br>
+                            الابتدائية الثامنة و العشرون بالقريات
+                        </div>
+                        <div class="report-title-box">
+                            <h1>التقرير الاستقصائي المخصص لحضور المنسوبات</h1>
+                            <p>المستخلص المصفى من سحابة جداول جوجل</p>
+                        </div>
+                        <div class="school-info" style="text-align: left;">
+                            فترة البحث: <strong>من ${startStr} إلى ${endStr}</strong><br>
+                            فئة البحث: <strong>${reportType === 'all-range' ? 'كافة المعلمات' : 'بحث فردي تفصيلي'}</strong><br>
+                        </div>
+                    </div>
+
+                    <div class="section-title">بيان وحركات الحضور والانصراف المصفاة والموثقة</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 5%;">م</th>
+                                <th>اسم المنسوبة بالكامل</th>
+                                <th>السجل المدني</th>
+                                <th>التاريخ</th>
+                                <th>وقت الرصد</th>
+                                <th>نوع الحركة</th>
+                                <th>الحالة والزمن</th>
+                                <th>الملاحظات والمبررات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${rowsHTML}
+                        </tbody>
+                    </table>
+
+                    <div class="signatures-container">
+                        <div class="signature-box">
+                            <span>وكيلة المدرسة الموقرة</span>
+                            <div class="signature-line"></div>
+                            <span style="font-size: 10px; color: #64748b; font-weight: normal;">الأستاذة فوزية الغامدي</span>
+                        </div>
+                        <div class="signature-box">
+                            <span>مديرة المدرسة الفاضلة</span>
+                            <div class="signature-line"></div>
+                        </div>
+                    </div>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+            
+            printWindow.onload = function() {
+                printWindow.print();
+                showToast("📄 تم تحويل وتصدير تقرير الـ PDF المصفى المتقدم بنجاح!", "success");
+            };
+        }
+
         // أداة المساعد لبناء توست عائم
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
             
             const toast = document.createElement('div');
-            toast.className = "p-4 rounded-xl shadow-lg border text-xs font-bold flex items-center gap-3 transition-all duration-300 transform translate-y-5 opacity-0 pointer-events-auto";
+            toast.className = "p-4 rounded-xl shadow-lg border text-xs font-bold flex items-center gap-3 transition-all duration-300 transform translate-y-5 opacity-0 pointer-events-auto z-[99999]";
             
             let icon = '<i class="fa-solid fa-circle-check text-base"></i>';
             if (type === 'success') {

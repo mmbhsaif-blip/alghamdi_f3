@@ -62,7 +62,7 @@
 </head>
 <body class="bg-slate-50 min-h-screen font-sans text-slate-800 antialiased selection:bg-brand-500 selection:text-white flex flex-col justify-between">
 
-    <!-- بار التنقل العلوي العام المحدث والمصمم للوصول الفوري لبوابة الوكيلة -->
+    <!-- بار التنقل العلوي المحدث والمصمم للوصول الفوري لبوابة الوكيلة -->
     <header id="public-header" class="bg-school-navy text-white shadow-md border-b border-slate-700">
         <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
             <div class="flex items-center gap-3">
@@ -392,10 +392,11 @@
                             <i class="fa-solid fa-copy"></i> نسخ الكود 📋
                         </button>
                     </div>
-                    <pre class="bg-slate-900 text-slate-200 p-3 rounded-xl font-mono text-[9px] text-left overflow-x-auto max-h-[180px] custom-scrollbar" id="apps-script-code-block">
+                    <!-- تفعيل LTR بشكل صارم لضمان عدم انقلاب الأقواس أو الرموز البرمجية أثناء النسخ -->
+                    <pre class="bg-slate-900 text-slate-200 p-3 rounded-xl font-mono text-[10px] text-left overflow-x-auto max-h-[220px] custom-scrollbar" id="apps-script-code-block" dir="ltr" style="unicode-bidi: bidi-override; text-align: left; direction: ltr;">
 /* كود محرك المزامنة السحابي المطور والذكي لجداول بيانات جوجل */
-// ⚠️ إذا قمتِ بإنشاء هذا الكود كمشروع مستقل خارج ملف الإكسل، الصقي رابط جدول البيانات (Google Sheet URL) أدناه:
-var SPREADSHEET_URL = "https://docs.google.com/spreadsheets/d/1-LSC4hZSLemQKOKs3aYXbKMOMiMmTdJJRK6og-dkE9c/edit?gid=0#gid=0"; 
+// ⚠️ تم تضمين رابط جدول البيانات الجديد الخاص بمدرستكم تلقائياً أدناه للربط المستقر والمباشر:
+var SPREADSHEET_URL = "https://docs.google.com/spreadsheets/d/1GBtbYZ4xDaeqvT2H7jFtkn6LfWPKMVmAiF1P5WUBIZE/edit?gid=0#gid=0"; 
 
 function getSpreadsheet() {
   if (SPREADSHEET_URL && SPREADSHEET_URL.trim() !== "") {
@@ -413,9 +414,8 @@ function doGet(e) {
     var op = e.parameter.action;
     var ss = getSpreadsheet();
     if (!ss) {
-      return ContentService.createTextOutput(JSON.stringify({ success: false, error: "لم نجد جدول البيانات النشط. يرجى توفير رابط ملف الإكسل في المتغير SPREADSHEET_URL بأعلى الكود." }))
-        .setMimeType(ContentService.MimeType.JSON)
-        .setHeaders({'Access-Control-Allow-Origin': '*'});
+      return ContentService.createTextOutput(JSON.stringify({ success: false, error: "لم نجد جدول البيانات النشط. يرجى مراجعة رابط ملف الإكسل." }))
+        .setMimeType(ContentService.MimeType.JSON);
     }
     
     var staffSheet = ss.getSheetByName("Staff") || ss.insertSheet("Staff");
@@ -443,79 +443,78 @@ function doGet(e) {
         attendance.push({ id: String(attData[i][0]), name: attData[i][1], date: attData[i][2], time: attData[i][3], action: attData[i][4], method: attData[i][5], status: attData[i][6], reason: attData[i][7] });
       }
       return ContentService.createTextOutput(JSON.stringify({ success: true, staff: staff, config: config, attendance: attendance }))
-        .setMimeType(ContentService.MimeType.JSON)
-        .setHeaders({'Access-Control-Allow-Origin': '*'});
+        .setMimeType(ContentService.MimeType.JSON);
     }
-  } catch(err) {
-    return ContentService.createTextOutput(JSON.stringify({ success: false, error: err.toString() }))
-      .setMimeType(ContentService.MimeType.JSON)
-      .setHeaders({'Access-Control-Allow-Origin': '*'});
-  }
-}
-
-function doPost(e) {
-  try {
-    var ss = getSpreadsheet();
-    var data = JSON.parse(e.postData.contents);
-    var op = data.action;
     
     if (op === "addAttendance") {
       var attSheet = ss.getSheetByName("Attendance") || ss.insertSheet("Attendance");
-      attSheet.appendRow([data.record.id, data.record.name, data.record.date, data.record.time, data.record.action, data.record.method, data.record.status, data.record.reason]);
-      return ContentService.createTextOutput(JSON.stringify({success: true})).setMimeType(ContentService.MimeType.JSON).setHeaders({'Access-Control-Allow-Origin': '*'});
+      attSheet.appendRow([e.parameter.id, e.parameter.name, e.parameter.date, e.parameter.time, e.parameter.actionType, e.parameter.method, e.parameter.status, e.parameter.reason]);
+      return ContentService.createTextOutput(JSON.stringify({success: true}))
+        .setMimeType(ContentService.MimeType.JSON);
     }
+    
     if (op === "addStaff") {
       var staffSheet = ss.getSheetByName("Staff") || ss.insertSheet("Staff");
-      staffSheet.appendRow([data.member.id, data.member.name, data.member.type, data.member.token || ""]);
-      return ContentService.createTextOutput(JSON.stringify({success: true})).setMimeType(ContentService.MimeType.JSON).setHeaders({'Access-Control-Allow-Origin': '*'});
+      staffSheet.appendRow([e.parameter.id, e.parameter.name, e.parameter.type, e.parameter.token || ""]);
+      return ContentService.createTextOutput(JSON.stringify({success: true}))
+        .setMimeType(ContentService.MimeType.JSON);
     }
+    
     if (op === "updateToken") {
       var staffSheet = ss.getSheetByName("Staff");
       var staffData = staffSheet.getDataRange().getValues();
       for (var i = 1; i < staffData.length; i++) {
-        if (String(staffData[i][0]) === String(data.id)) {
-          staffSheet.getRange(i + 1, 4).setValue(data.token || "");
+        if (String(staffData[i][0]) === String(e.parameter.id)) {
+          staffSheet.getRange(i + 1, 4).setValue(e.parameter.token || "");
           break;
         }
       }
-      return ContentService.createTextOutput(JSON.stringify({success: true})).setMimeType(ContentService.MimeType.JSON).setHeaders({'Access-Control-Allow-Origin': '*'});
+      return ContentService.createTextOutput(JSON.stringify({success: true}))
+        .setMimeType(ContentService.MimeType.JSON);
     }
+    
     if (op === "deleteStaff") {
       var staffSheet = ss.getSheetByName("Staff");
       var staffData = staffSheet.getDataRange().getValues();
       for (var i = 1; i < staffData.length; i++) {
-        if (String(staffData[i][0]) === String(data.id)) {
+        if (String(staffData[i][0]) === String(e.parameter.id)) {
           staffSheet.deleteRow(i + 1);
           break;
         }
       }
-      return ContentService.createTextOutput(JSON.stringify({success: true})).setMimeType(ContentService.MimeType.JSON).setHeaders({'Access-Control-Allow-Origin': '*'});
+      return ContentService.createTextOutput(JSON.stringify({success: true}))
+        .setMimeType(ContentService.MimeType.JSON);
     }
+    
     if (op === "deleteAttendance") {
       var attSheet = ss.getSheetByName("Attendance");
       var attData = attSheet.getDataRange().getValues();
       for (var i = 1; i < attData.length; i++) {
-        if (String(attData[i][0]) === String(data.id) && String(attData[i][2]) === String(data.date) && String(attData[i][3]) === String(data.time) && String(attData[i][4]) === String(data.action)) {
+        if (String(attData[i][0]) === String(e.parameter.id) && String(attData[i][2]) === String(e.parameter.date) && String(attData[i][3]) === String(e.parameter.time) && String(attData[i][4]) === String(e.parameter.actionType)) {
           attSheet.deleteRow(i + 1);
           break;
         }
       }
-      return ContentService.createTextOutput(JSON.stringify({success: true})).setMimeType(ContentService.MimeType.JSON).setHeaders({'Access-Control-Allow-Origin': '*'});
+      return ContentService.createTextOutput(JSON.stringify({success: true}))
+        .setMimeType(ContentService.MimeType.JSON);
     }
+    
     if (op === "resetSystem") {
       var sheets = ss.getSheets();
       for (var i = 0; i < sheets.length; i++) {
-        if (sheets[i].getName() !== "Temp") ss.deleteSheet(sheets[i]);
+        if (sheets[i].getName() !== "Temp") {
+          try { ss.deleteSheet(sheets[i]); } catch(err) {}
+        }
       }
       ss.insertSheet("Staff").appendRow(["ID", "Name", "Type", "Token"]);
       ss.insertSheet("Attendance").appendRow(["ID", "Name", "Date", "Time", "Action", "Method", "Status", "Reason"]);
       ss.insertSheet("Config").appendRow(["Key", "Value"]);
-      return ContentService.createTextOutput(JSON.stringify({success: true})).setMimeType(ContentService.MimeType.JSON).setHeaders({'Access-Control-Allow-Origin': '*'});
+      return ContentService.createTextOutput(JSON.stringify({success: true}))
+        .setMimeType(ContentService.MimeType.JSON);
     }
   } catch(err) {
     return ContentService.createTextOutput(JSON.stringify({ success: false, error: err.toString() }))
-      .setMimeType(ContentService.MimeType.JSON)
-      .setHeaders({'Access-Control-Allow-Origin': '*'});
+      .setMimeType(ContentService.MimeType.JSON);
   }
 }</pre>
                 </div>
@@ -616,7 +615,7 @@ function doPost(e) {
                 </div>
             </div>
 
-            <!-- لوحة التقارير الاستقصائية والتحليلات المتقدمة (طلب المطور الأساسي) -->
+            <!-- لوحة التقارير الاستقصائية والتحليلات المتقدمة -->
             <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 space-y-4">
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-slate-100 pb-3">
                     <div class="flex items-center gap-2">
@@ -1087,13 +1086,13 @@ function doPost(e) {
             document.getElementById('report-date-end').value = todayStr;
         };
 
-        // محرك قراءة البيانات السحابية من جداول جوجل
+        // محرك قراءة البيانات السحابية من جداول جوجل (CORS Safe GET Request)
         function syncWithGoogleSheet() {
             if (!state.googleSheetUrl) return;
 
             const url = `${state.googleSheetUrl}?action=getData`;
 
-            fetch(url)
+            fetch(url, { method: 'GET', redirect: 'follow' })
                 .then(response => response.json())
                 .then(data => {
                     if (data && data.success) {
@@ -1121,7 +1120,7 @@ function doPost(e) {
                 });
         }
 
-        // اختبار الاتصال بجدول جوجل من لوحة التحكم
+        // اختبار الاتصال بجدول جوجل من لوحة التحكم (CORS Safe GET Request)
         function testGoogleSheetConnection() {
             const urlInput = document.getElementById('config-sheet-url').value.trim();
             if (!urlInput) {
@@ -1131,7 +1130,7 @@ function doPost(e) {
 
             showToast("⚡ جاري اختبار الاتصال وإجراء فحص قراءة البيانات من جوجل...", "info");
 
-            fetch(`${urlInput}?action=getData`)
+            fetch(`${urlInput}?action=getData`, { method: 'GET', redirect: 'follow' })
                 .then(res => res.json())
                 .then(data => {
                     if (data && data.success) {
@@ -1147,7 +1146,7 @@ function doPost(e) {
                 })
                 .catch(err => {
                     console.error(err);
-                    showToast("❌ فشل الاتصال! تأكدي من نشر البرمجية كـ Web App وإتاحة صلاحية الوصول لـ 'Anyone' ووضع رابط ورقة الإكسل في المتغير SPREADSHEET_URL بالأعلى إذا كان المشروع مستقلاً.", "warning");
+                    showToast("❌ فشل الاتصال! تأكدي من نشر البرمجية كـ Web App وإتاحة صلاحية الوصول لـ 'Anyone' ووضع رابط ورقة الإكسل في المتغير SPREADSHEET_URL بالأعلى.", "warning");
                 });
         }
 
@@ -1337,7 +1336,7 @@ function doPost(e) {
             }
         }
 
-        // إضافة موظفة/معلمة جديدة بشكل فوري يدوي
+        // إضافة موظفة/معلمة جديدة بشكل فوري يدوي (CORS Safe GET Request)
         function addNewStaffMember() {
             const name = document.getElementById('new-staff-name').value.trim();
             const rawId = document.getElementById('new-staff-id').value.trim();
@@ -1357,14 +1356,12 @@ function doPost(e) {
 
             const newMember = { id: id, name: name, type: type, token: null };
 
-            // الإرسال السحابي لجداول جوجل إذا كانت مفعلة
+            // الإرسال السحابي لجداول جوجل (GET-only لضمان عبور CORS)
             if (state.googleSheetUrl) {
-                showToast("🔄 جاري إدرج المعلمة في جدول بيانات جوجل السحابي...", "info");
-                fetch(state.googleSheetUrl, {
-                    method: 'POST',
-                    redirect: 'follow',
-                    body: JSON.stringify({ action: "addStaff", member: newMember })
-                })
+                showToast("🔄 جاري إدراج المعلمة سحابياً...", "info");
+                const url = `${state.googleSheetUrl}?action=addStaff&id=${encodeURIComponent(newMember.id)}&name=${encodeURIComponent(newMember.name)}&type=${encodeURIComponent(newMember.type)}&token=`;
+                
+                fetch(url, { method: 'GET', redirect: 'follow' })
                 .then(res => res.json())
                 .then(data => {
                     state.staff[id] = newMember;
@@ -1446,13 +1443,10 @@ function doPost(e) {
                         const newMember = { id: id, name: name, type: finalType, token: null };
                         state.staff[id] = newMember;
 
-                        // إذا كان الربط السحابي فعالاً، نرفعها لجوجل
+                        // رفعها لجوجل بصيغة GET-only الآمنة
                         if (state.googleSheetUrl) {
-                            fetch(state.googleSheetUrl, {
-                                method: 'POST',
-                                redirect: 'follow',
-                                body: JSON.stringify({ action: "addStaff", member: newMember })
-                            }).catch(err => console.error("Sync error in excel row: ", err));
+                            const url = `${state.googleSheetUrl}?action=addStaff&id=${encodeURIComponent(newMember.id)}&name=${encodeURIComponent(newMember.name)}&type=${encodeURIComponent(newMember.type)}&token=`;
+                            fetch(url, { method: 'GET', redirect: 'follow' }).catch(err => console.error("Sync error in excel row: ", err));
                         }
 
                         importCount++;
@@ -1492,7 +1486,7 @@ function doPost(e) {
             showToast("📥 تم تحميل نموذج الإكسل الجاهز. يمكنك تعبئته ورفعه الآن مباشرة.", "success");
         }
 
-        // حذف موظفة بشكل نهائي
+        // حذف موظفة بشكل نهائي (CORS Safe GET Request)
         function deleteStaffMember(id) {
             const memberName = state.staff[id].name;
             
@@ -1507,11 +1501,9 @@ function doPost(e) {
             btn.onclick = function() {
                 if (state.googleSheetUrl) {
                     showToast("🔄 جاري إزالة الموظفة سحابياً من جداول جوجل...", "info");
-                    fetch(state.googleSheetUrl, {
-                        method: 'POST',
-                        redirect: 'follow',
-                        body: JSON.stringify({ action: "deleteStaff", id: id })
-                    })
+                    const url = `${state.googleSheetUrl}?action=deleteStaff&id=${encodeURIComponent(id)}`;
+                    
+                    fetch(url, { method: 'GET', redirect: 'follow' })
                     .then(res => res.json())
                     .then(() => {
                         delete state.staff[id];
@@ -1524,7 +1516,7 @@ function doPost(e) {
                         console.error(err);
                         delete state.staff[id];
                         saveState();
-                        showToast(`🗑️ تم الحذف محلياً； واجهنا مشكلة اتصال سحابي بالخادم.`, "warning");
+                        showToast(`🗑️ تم الحذف محلياً؛ واجهنا مشكلة اتصال سحابي بالخادم.`, "warning");
                         closeConfirmModal();
                         renderAdminDashboard();
                     });
@@ -1539,7 +1531,7 @@ function doPost(e) {
             modal.classList.remove('hidden');
         }
 
-        // حذف حركة حضور من مسير الجدول
+        // حذف حركة حضور من مسير الجدول (CORS Safe GET Request)
         function deleteAttendanceRecord(index) {
             const record = state.attendance[index];
             
@@ -1553,12 +1545,10 @@ function doPost(e) {
             
             btn.onclick = function() {
                 if (state.googleSheetUrl) {
-                    showToast("🔄 جاري إلغاء الحركة سحابياً من جداول جوجل...", "info");
-                    fetch(state.googleSheetUrl, {
-                        method: 'POST',
-                        redirect: 'follow',
-                        body: JSON.stringify({ action: "deleteAttendance", id: record.id, date: record.date, time: record.time, action: record.action })
-                    })
+                    showToast("🔄 جاري إلغاء الحركة سحابياً...", "info");
+                    const url = `${state.googleSheetUrl}?action=deleteAttendance&id=${encodeURIComponent(record.id)}&date=${encodeURIComponent(record.date)}&time=${encodeURIComponent(record.time)}&actionType=${encodeURIComponent(record.action)}`;
+                    
+                    fetch(url, { method: 'GET', redirect: 'follow' })
                     .then(res => res.json())
                     .then(() => {
                         state.attendance.splice(index, 1);
@@ -1586,7 +1576,7 @@ function doPost(e) {
             modal.classList.remove('hidden');
         }
 
-        // فتح نافذة تأكيد إعادة ضبط المصنع الكامل
+        // فتح ملف إعادة ضبط المصنع الكامل
         function triggerResetSystem() {
             const modal = document.getElementById('confirm-modal');
             const title = document.getElementById('confirm-title');
@@ -1600,15 +1590,12 @@ function doPost(e) {
             modal.classList.remove('hidden');
         }
 
-        // تنفيذ مسح البيانات الفعلي
+        // تنفيذ مسح البيانات الفعلي (CORS Safe GET Request)
         function executeSystemReset() {
             if (state.googleSheetUrl) {
                 showToast("🔄 جاري إرسال أمر تصفير سحابة جداول جوجل بالكامل...", "info");
-                fetch(state.googleSheetUrl, {
-                    method: 'POST',
-                    redirect: 'follow',
-                    body: JSON.stringify({ action: "resetSystem" })
-                }).catch(err => console.error("Reset spreadsheet error: ", err));
+                const url = `${state.googleSheetUrl}?action=resetSystem`;
+                fetch(url, { method: 'GET', redirect: 'follow' }).catch(err => console.error("Reset spreadsheet error: ", err));
             }
 
             localStorage.removeItem('school_attendance_system_state');
@@ -1650,7 +1637,7 @@ function doPost(e) {
             return actualTotal - targetTotal;
         }
 
-        // معالجة تسجيل حركة حضور أو انصراف مع حساب التأخير التلقائي والربط السحابي
+        // معالجة تسجيل حركة حضور أو انصراف (CORS Safe GET Request)
         function handleCheckIn(actionType) {
             const rawIdInput = document.getElementById('teacher-id-input').value.trim();
             const responseBox = document.getElementById('mobile-response');
@@ -1687,13 +1674,10 @@ function doPost(e) {
                 member.token = currentToken;
                 saveState();
                 
-                // تحديث بصمة الهاتف سحابياً ومحلياً
+                // تحديث بصمة الهاتف سحابياً ومحلياً (GET-only)
                 if (state.googleSheetUrl) {
-                    fetch(state.googleSheetUrl, {
-                        method: 'POST',
-                        redirect: 'follow',
-                        body: JSON.stringify({ action: "updateToken", id: member.id, token: currentToken })
-                    }).catch(err => console.error(err));
+                    const url = `${state.googleSheetUrl}?action=updateToken&id=${encodeURIComponent(member.id)}&token=${encodeURIComponent(currentToken)}`;
+                    fetch(url, { method: 'GET', redirect: 'follow' }).catch(err => console.error(err));
                 }
                 showToast(`🔒 تم ربط وتشفير حساب ${member.name} بهذا الهاتف بنجاح لأول مرة.`, "success");
             } else if (member.token !== currentToken) {
@@ -1752,15 +1736,13 @@ function doPost(e) {
                 return;
             }
 
-            // معالجة تسجيل الحركة وإرسالها لجداول جوجل
+            // معالجة تسجيل الحركة وإرسالها لجداول جوجل (GET-only لضمان عبور CORS)
             if (state.googleSheetUrl) {
-                showMobileResponse("🔄 جاري معالجة وتوثيق الحركة سحابياً على جداول جوجل...", "amber");
+                showMobileResponse("🔄 جاري معالجة وتوثيق الحركة سحابياً...", "amber");
                 
-                fetch(state.googleSheetUrl, {
-                    method: 'POST',
-                    redirect: 'follow',
-                    body: JSON.stringify({ action: "addAttendance", record: record })
-                })
+                const url = `${state.googleSheetUrl}?action=addAttendance&id=${encodeURIComponent(record.id)}&name=${encodeURIComponent(record.name)}&date=${encodeURIComponent(record.date)}&time=${encodeURIComponent(record.time)}&actionType=${encodeURIComponent(record.action)}&method=${encodeURIComponent(record.method)}&status=${encodeURIComponent(record.status)}&reason=${encodeURIComponent(record.reason)}`;
+
+                fetch(url, { method: 'GET', redirect: 'follow' })
                 .then(res => res.json())
                 .then(data => {
                     state.attendance.unshift(record);
@@ -1775,7 +1757,7 @@ function doPost(e) {
                     state.offlineQueue.push(record);
                     state.attendance.unshift(record);
                     saveState();
-                    showMobileResponse(`💾 تم التحضير محلياً بنجاح； فشل الاتصال المؤقت بسحابة جوجل. سيتم المزامنة تلقائياً.`, "amber", member, actionType, timeStr, finalStatus);
+                    showMobileResponse(`💾 تم التحضير محلياً بنجاح؛ فشل الاتصال المؤقت بسحابة جوجل. سيتم المزامنة تلقائياً.`, "amber", member, actionType, timeStr, finalStatus);
                     updateOfflineIndicator();
                     renderAdminDashboard();
                 });
@@ -1976,7 +1958,7 @@ function doPost(e) {
             }
         }
 
-        // مزانمة حركات طابور الانتظار (Offline Queue) فور استعادة الإنترنت
+        // مزانمة حركات طابور الانتظار (Offline Queue) فور استعادة الإنترنت (CORS Safe GET)
         function syncOfflineQueue() {
             if (state.offlineQueue.length === 0) return;
 
@@ -1991,11 +1973,8 @@ function doPost(e) {
                     if (!isDuplicate) {
                         state.attendance.unshift(record);
                         if (state.googleSheetUrl) {
-                            fetch(state.googleSheetUrl, {
-                                method: 'POST',
-                                redirect: 'follow',
-                                body: JSON.stringify({ action: "addAttendance", record: record })
-                            }).catch(e => console.error(e));
+                            const url = `${state.googleSheetUrl}?action=addAttendance&id=${encodeURIComponent(record.id)}&name=${encodeURIComponent(record.name)}&date=${encodeURIComponent(record.date)}&time=${encodeURIComponent(record.time)}&actionType=${encodeURIComponent(record.action)}&method=${encodeURIComponent(record.method)}&status=${encodeURIComponent(record.status)}&reason=${encodeURIComponent(record.reason)}`;
+                            fetch(url, { method: 'GET', redirect: 'follow' }).catch(e => console.error(e));
                         }
                     }
                 });
@@ -2202,11 +2181,11 @@ function doPost(e) {
             if (state.emergencyMode) {
                 showToast("🚨 تم تفعيل خطة الطوارئ بنجاح! متاح للرسميات الآن التحضير من النظام البديل.", "warning");
             } else {
-                showToast("ℹ️ تم إلغاء تفعيل وضع الطوارئ； النظام عاد مخصصاً فقط لمعلمات بند العقود.", "info");
+                showToast("ℹ️ تم إلغاء تفعيل وضع الطوارئ؛ النظام عاد مخصصاً فقط لمعلمات بند العقود.", "info");
             }
         }
 
-        // نافذة تأكيد الإجراء الإداري لإلغاء ربط هاتف المعلمة
+        // نافذة تأكيد الإجراء الإداري لإلغاء ربط هاتف المعلمة (CORS Safe GET)
         let currentResetTargetId = null;
         function triggerResetDevice(staffId, staffName) {
             currentResetTargetId = staffId;
@@ -2229,11 +2208,9 @@ function doPost(e) {
                 
                 if (state.googleSheetUrl) {
                     showToast("🔄 جاري إرسال التحديث لسحابة جداول جوجل...", "info");
-                    fetch(state.googleSheetUrl, {
-                        method: 'POST',
-                        redirect: 'follow',
-                        body: JSON.stringify({ action: "updateToken", id: member.id, token: "" })
-                    })
+                    const url = `${state.googleSheetUrl}?action=updateToken&id=${encodeURIComponent(member.id)}&token=`;
+                    
+                    fetch(url, { method: 'GET', redirect: 'follow' })
                     .then(() => {
                         member.token = null;
                         saveState();
@@ -2302,7 +2279,7 @@ function doPost(e) {
             }
         }
 
-        // حفظ واعتماد التحضير الإداري الاستثنائي بالتوثيق الإلزامي للسبب
+        // حفظ واعتماد التحضير الإداري الاستثنائي بالتوثيق الإلزامي للسبب (CORS Safe GET)
         function submitManualCheckIn() {
             const staffId = document.getElementById('modal-staff-id').value;
             const actionType = document.getElementById('modal-action-type').value;
@@ -2344,11 +2321,9 @@ function doPost(e) {
 
                 if (state.googleSheetUrl) {
                     showToast("🔄 جاري اعتماد الحركة الاستثنائية سحابياً...", "info");
-                    fetch(state.googleSheetUrl, {
-                        method: 'POST',
-                        redirect: 'follow',
-                        body: JSON.stringify({ action: "addAttendance", record: record })
-                    })
+                    const url = `${state.googleSheetUrl}?action=addAttendance&id=${encodeURIComponent(record.id)}&name=${encodeURIComponent(record.name)}&date=${encodeURIComponent(record.date)}&time=${encodeURIComponent(record.time)}&actionType=${encodeURIComponent(record.action)}&method=${encodeURIComponent(record.method)}&status=${encodeURIComponent(record.status)}&reason=${encodeURIComponent(record.reason)}`;
+
+                    fetch(url, { method: 'GET', redirect: 'follow' })
                     .then(res => res.json())
                     .then(() => {
                         state.attendance.unshift(record);
@@ -3019,7 +2994,7 @@ function doPost(e) {
                         </div>
                         <div class="school-info" style="text-align: left;">
                             فترة البحث: <strong>من ${startStr} إلى ${endStr}</strong><br>
-                            فئة البحث: <strong>${reportType === 'all-range' ? 'كافة المعلمات' : 'بحث فردي تفصيلي'}</strong><br>
+                            fئة البحث: <strong>${reportType === 'all-range' ? 'كافة المعلمات' : 'بحث فردي تفصيلي'}</strong><br>
                         </div>
                     </div>
 
